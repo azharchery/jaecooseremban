@@ -50,6 +50,25 @@ const MS = {
   "/ month*": "/ bulan*",
   "Book a test drive": "Tempah pandu uji",
   "Price List": "Senarai Harga",
+  /* hero, intro, areas */
+  "YOUR NEXT OMODA JAECOO, SORTED ON WHATSAPP": "OMODA JAECOO ANDA YANG SETERUSNYA, SELESAI DI WHATSAPP",
+  "OMODA JAECOO Seremban & Negeri Sembilan": "OMODA JAECOO Seremban & Negeri Sembilan",
+  "– Prices, Promotions & Test Drive": "– Harga, Promosi & Pandu Uji",
+  "Buy your OMODA JAECOO in Seremban": "Beli OMODA JAECOO anda di Seremban",
+  "We help buyers in Seremban and across Negeri Sembilan choose and buy their next OMODA JAECOO. This page lists the latest on-the-road prices for every model – JAECOO J5, J5 EV, OMODA C7, C7 PHEV (coming soon), JAECOO J7 PHEV, J7, OMODA C9, C9 PHEV and JAECOO J8 – starting from RM 108,000. Ask us on WhatsApp for the current promotion, discount and rebate, work out your monthly instalment with the loan calculator, and let us send your car loan to the most suitable banks. You can also book a test drive at a time that suits you, with everything arranged on WhatsApp.":
+    "Kami membantu pembeli di Seremban dan seluruh Negeri Sembilan memilih dan membeli OMODA JAECOO mereka yang seterusnya. Laman ini menyenaraikan harga atas jalan terkini untuk setiap model – JAECOO J5, J5 EV, OMODA C7, C7 PHEV (akan datang), JAECOO J7 PHEV, J7, OMODA C9, C9 PHEV dan JAECOO J8 – bermula dari RM 108,000. Tanya kami di WhatsApp untuk promosi, diskaun dan rebat terkini, kira ansuran bulanan anda dengan kalkulator pinjaman, dan biar kami hantar pinjaman kereta anda ke bank yang paling sesuai. Anda juga boleh menempah pandu uji pada masa yang sesuai, dengan semuanya diuruskan melalui WhatsApp.",
+  "AREAS WE SERVE": "KAWASAN KAMI",
+  "Helping buyers across four states": "Membantu pembeli di empat negeri",
+  "Prices, loan checks and test drive bookings are arranged on WhatsApp, and your purchase is completed with an authorised OMODA JAECOO dealership.":
+    "Harga, semakan pinjaman dan tempahan pandu uji diuruskan melalui WhatsApp, dan pembelian anda diselesaikan dengan pengedar sah OMODA JAECOO.",
+  "Based in Seremban, we help buyers all over Negeri Sembilan, from Seremban 2, Senawang, Nilai and Bandar Sri Sendayan to Port Dickson, Rembau, Kuala Pilah, Tampin, Bahau and Gemas.":
+    "Berpangkalan di Seremban, kami membantu pembeli di seluruh Negeri Sembilan, dari Seremban 2, Senawang, Nilai dan Bandar Sri Sendayan hingga Port Dickson, Rembau, Kuala Pilah, Tampin, Bahau dan Gemas.",
+  "In southern Selangor we regularly assist customers in Kajang, Bangi, Semenyih, Cyberjaya, Dengkil, Salak Tinggi and Sepang.":
+    "Di selatan Selangor, kami kerap membantu pelanggan di Kajang, Bangi, Semenyih, Cyberjaya, Dengkil, Salak Tinggi dan Sepang.",
+  "Buyers in western Pahang, including Bentong, Karak, Bera and Triang, can get prices, loan checks and test drive bookings without the long drive.":
+    "Pembeli di barat Pahang, termasuk Bentong, Karak, Bera dan Triang, boleh mendapatkan harga, semakan pinjaman dan tempahan pandu uji tanpa perlu memandu jauh.",
+  "In Melaka, we help buyers in Alor Gajah, Masjid Tanah, Jasin, Durian Tunggal and Merlimau find the right model and the best loan.":
+    "Di Melaka, kami membantu pembeli di Alor Gajah, Masjid Tanah, Jasin, Durian Tunggal dan Merlimau mencari model yang sesuai dan pinjaman terbaik.",
   "Coming Soon": "Akan Datang",
   "Price to be announced": "Harga akan diumumkan",
   "Register Interest": "Daftar Minat",
@@ -169,6 +188,12 @@ const MS = {
   "IC and your latest 3 months' payslips. If you own a business: SSM and 3 months' bank statements.": "IC dan slip gaji 3 bulan terkini. Jika anda mempunyai perniagaan: SSM dan penyata bank 3 bulan.",
   "Is the monthly instalment on this page final?": "Adakah ansuran bulanan di laman ini muktamad?",
   "No, it is an estimate. Your final rate and instalment depend on bank approval. WhatsApp us and we check the best rate for you.": "Tidak, ia hanya anggaran. Kadar dan ansuran sebenar bergantung kepada kelulusan bank. WhatsApp kami dan kami semak kadar terbaik untuk anda.",
+  "Do you help buyers outside Negeri Sembilan?": "Adakah anda membantu pembeli di luar Negeri Sembilan?",
+  "Yes. We also help buyers in Selangor, Pahang and Melaka, and anywhere else in Malaysia. Prices, loan checks and bookings are handled on WhatsApp, and your purchase is completed with an authorised OMODA JAECOO dealership.":
+    "Ya. Kami juga membantu pembeli di Selangor, Pahang dan Melaka, serta di mana-mana sahaja di Malaysia. Harga, semakan pinjaman dan tempahan diuruskan melalui WhatsApp, dan pembelian anda diselesaikan dengan pengedar sah OMODA JAECOO.",
+  "Can I buy if I live in Melaka, Pahang or Selangor?": "Boleh saya membeli jika saya tinggal di Melaka, Pahang atau Selangor?",
+  "Yes. Send us your chosen model on WhatsApp and we arrange the price, loan application and test drive with an authorised OMODA JAECOO dealership. Prices on this page are for Peninsular Malaysia.":
+    "Boleh. Hantar model pilihan anda melalui WhatsApp dan kami uruskan harga, permohonan pinjaman dan pandu uji dengan pengedar sah OMODA JAECOO. Harga di laman ini adalah untuk Semenanjung Malaysia.",
   "Can I trade in my current car?": "Boleh saya trade-in kereta semasa saya?",
   "Yes. Send us your car model, year and mileage on WhatsApp for a trade-in quote.": "Boleh. Hantar model, tahun dan bacaan odometer kereta anda melalui WhatsApp untuk sebut harga trade-in.",
 
@@ -201,12 +226,13 @@ const MS = {
   "Not sure yet": "Belum pasti",
 
   /* page title */
-  "OMODA JAECOO Seremban – Prices, Promos & Test Drive": "OMODA JAECOO Seremban – Harga, Promosi & Pandu Uji",
+  "OMODA JAECOO Seremban – Price, Promo & Test Drive (J5, C7, J7, C9, J8)": "OMODA JAECOO Seremban – Harga, Promosi & Pandu Uji (J5, C7, J7, C9, J8)",
 };
 /* text built by the page code */
 const MS_PATTERNS = [
   [/^WhatsApp about (.+)$/, "WhatsApp tentang $1"],
   [/^(\d+) years?$/, "$1 tahun"],
+  [/^(.*?) ?Price Malaysia$/, "$1 – Harga Malaysia"],      /* hidden card headings for search engines */
   [/^Launch Price – until (.+)$/, "Harga Pelancaran – sehingga $1"],
   [/^(.+) \(launch price\)(.*)$/, "$1 (harga pelancaran)$2"],     /* calculator and test drive lists */
 ];

@@ -376,3 +376,37 @@ h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
 .card.soon .btn.reg{height:48px}
 .card.soon .btn.reg .wa-ic svg{width:20px;height:20px;fill:currentColor}
 .card.soon .pic img{filter:grayscale(.35) drop-shadow(0 18px 22px rgba(0,194,255,.22));opacity:.85}
+
+/* ===== SEO content: hero image, H1, intro, areas, card headings ===== */
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.hero-bg.has::after{z-index:1}
+.hero h1{font-size:clamp(2rem,4.6vw,3.7rem);line-height:1.08}
+.hero h1 span{display:block;font-size:.72em;margin-top:6px}
+.intro{padding:56px 0 0;background:var(--bg)}
+.intro h2{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:700;margin-bottom:12px}
+.intro p{color:var(--mute);max-width:900px;line-height:1.7}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
+.areas>div{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(0,194,255,.22);border-radius:24px;padding:24px}
+.areas h3{font-size:1.1rem;margin-bottom:8px;color:var(--light)}
+.areas p{font-size:.92rem;color:var(--mute);line-height:1.6}
+.card h3{line-height:1.15}
+.card h3 .brand{display:block;margin-bottom:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nos-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.nos-card p{color:var(--mute);margin-top:6px}
+@media (max-width:1000px){.areas{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.areas{grid-template-columns:1fr}.intro{padding-top:40px}.hero .kick{font-size:.68rem;letter-spacing:.14em}}
+.menu a{white-space:nowrap}
+@media (max-width:1560px) and (min-width:1221px){.menu{gap:18px;font-size:.88rem}.nav{gap:18px}.logo img{height:17px}}
+/* BM menu labels are longer: switch to the burger menu below 1220 px so nothing overflows */
+@media (max-width:1220px){
+  .menu{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;background:#04060b;border-bottom:1px solid var(--line);margin:0}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:14px 4%}
+  .menu a::after{display:none}
+  .burger{display:block}
+  .lang-slot{margin-left:auto}
+}
+@media (max-width:760px){.nav{gap:10px}.logo img{height:12px}}
+@media (max-width:360px){.logo img{height:10px}.nav{gap:8px}}
+@media (max-width:340px){.logo img{height:9px}.nav{gap:6px}}

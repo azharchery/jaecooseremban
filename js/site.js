@@ -11,7 +11,9 @@ const full = m => `${m.brand} ${m.name}`;
 /* "JAECOO J5 FWD", or just "JAECOO J5 EV" when the model has one version (variant name "") */
 const carName = (m, t = "") => [full(m), t].filter(Boolean).join(" ");
 const priceTxt = p => p ? rm(p) : "Ask for price";
-let revealTag = null;                                           /* set by the scroll motion code at the end */
+let revealTag = null;
+/* Google Analytics 4 events (gtag.js is loaded in the page <head>, live site only) */
+const track = (name, params = {}) => { try { if (typeof gtag === "function") gtag("event", name, params); } catch (e) {} };                                           /* set by the scroll motion code at the end */
 
 /* launch prices: while running, the variant uses the launch price and remembers the normal one */
 const launchOn = l => !!l && Date.now() <= new Date(l.until + "T23:59:59+08:00").getTime();
@@ -46,15 +48,12 @@ $("ctTel").href = "tel:+" + AGENT.phone;
 $("yr").textContent = new Date().getFullYear();
 $("stModels").textContent = MODELS.filter(m => !m.soon).length;   /* models on sale now */
 
-/* hero picture (images/hero.jpg) if it exists */
-const hb = new Image();
-hb.onload = () => { $("heroBg").style.backgroundImage = "url(images/hero.jpg)"; $("heroBg").classList.add("has"); };
-hb.src = "images/hero.jpg";
-
-/* picture with text fallback */
+/* car picture with text fallback: 800 px copy in images/sm/ for cards, full 1600 px for sharp screens */
 function pic(file, alt, label){
   const i = document.createElement("img");
-  i.src = "images/" + file; i.alt = alt; i.loading = "lazy";
+  i.src = "images/sm/" + file; i.srcset = `images/sm/${file} 800w, images/${file} 1600w`;
+  i.sizes = "(max-width:760px) 92vw, (max-width:1000px) 46vw, 380px";
+  i.width = 800; i.height = 450; i.alt = alt; i.loading = "lazy"; i.decoding = "async";
   i.onerror = () => i.replaceWith(Object.assign(document.createElement("div"), {className:"ph", textContent:label}));
   return i;
 }
@@ -63,6 +62,11 @@ function pic(file, alt, label){
 const DOCS = [["price", "📄", "Price List"], ["brochure", "📘", "Brochure"], ["service", "🔧", "Service Schedule"]];
 /* a path for the whole model, or {variant name: path} that follows the chosen variant chip */
 const docFor = (m, k, variant) => { const d = m.docs && m.docs[k]; return !d ? "" : typeof d === "string" ? d : (d[variant] || ""); };
+
+/* card heading for search engines and screen readers: "JAECOO J7 AWD Price Malaysia" */
+const headSuffix = m => `${m.variants.length === 1 && m.variants[0][0] ? " " + m.variants[0][0] : ""} Price Malaysia`;
+/* descriptive alt text: "JAECOO J8 SUV in Olive Grey, side view" */
+const altFor = (m, colour) => `${full(m)} ${m.type === "EV" ? "electric SUV" : m.type === "PHEV" ? "plug-in hybrid SUV" : "SUV"}${colour ? " in " + colour : ""}, side view`;
 
 /* ===== model tabs and cards ===== */
 const FILTERS = [["All", () => true], ["JAECOO", m => m.brand === "JAECOO"], ["OMODA", m => m.brand === "OMODA"], ["EV & PHEV", m => m.type !== "SUV"]];
@@ -79,11 +83,11 @@ function soonCard(m){
   const el = document.createElement("article"); el.className = "card soon";
   el.innerHTML = `${m.tag ? `<span class="badge">${m.tag}</span>` : ""}
     <div class="pic"></div>
-    <p class="brand">${m.brand}</p><h3>${m.name}</h3>
+    <h3><span class="brand">${m.brand}</span> <span class="nm">${m.name}</span><span class="sr-only"> Price Malaysia</span></h3>
     <div class="price tba">Price to be announced</div>
     <ul class="specs">${m.specs.map(s => `<li>${s}</li>`).join("")}</ul>
     <div class="acts"><a class="btn wa full reg"><span class="wa-ic">${WA_SVG}</span><span>Register Interest</span></a></div>`;
-  el.querySelector(".pic").append(pic(m.img, full(m), full(m).toUpperCase()));
+  el.querySelector(".pic").append(pic(m.img, `${full(m)} (coming soon), shown with the OMODA C7 photo`, full(m).toUpperCase()));
   waLink(el.querySelector(".reg"), () => T(`Hi, I'm interested in the ${full(m)}. Please update me when it launches.`,
                                            `Hai, saya berminat dengan ${full(m)}. Sila maklumkan kepada saya apabila ia dilancarkan.`));
   return el;
@@ -97,7 +101,7 @@ function render(fn){
     el.innerHTML = `${m.tag ? `<span class="badge">${m.tag}</span>` : ""}
       <div class="pic"></div>
       ${m.colours ? `<div class="sw" role="radiogroup" aria-label="Colour">${m.colours.map(([n, , hex], i) => `<button class="dot${i ? "" : " on"}" style="--c:${hex}" data-i="${i}" role="radio" aria-checked="${!i}" aria-label="${n}" title="${n}"></button>`).join("")}<span class="cname">${m.colours[0][0]}</span></div>` : ""}
-      <p class="brand">${m.brand}</p><h3>${m.name}</h3>
+      <h3><span class="brand">${m.brand}</span> <span class="nm">${m.name}</span><span class="sr-only">${headSuffix(m)}</span></h3>
       ${m.variants.some(v => v[0]) ? `<div class="chips">${m.variants.map((v, i) => `<button class="chip${i ? "" : " on"}" data-i="${i}">${v[0]}</button>`).join("")}</div>` : ""}
       <div class="price"></div>
       <div class="mo"></div>
@@ -109,7 +113,7 @@ function render(fn){
         <button class="btn td" data-test-drive>Book a test drive</button></div>
       </div>`;
     const img0 = m.colours ? "colours/" + m.colours[0][1] : m.img;
-    el.querySelector(".pic").append(pic(img0, `${full(m)}${m.colours ? " in " + m.colours[0][0] : ""}`, full(m).toUpperCase()));
+    el.querySelector(".pic").append(pic(img0, altFor(m, m.colours ? m.colours[0][0] : ""), full(m).toUpperCase()));
     let cur = 0, col = 0;
     const car = () => [carName(m, m.variants[cur][0]), m.colours ? m.colours[col][0] : ""].filter(Boolean).join(" ");
     waLink(el.querySelector(".promo"), () => promoMsg(car()));
@@ -129,20 +133,25 @@ function render(fn){
       el.querySelector(".td").dataset.car = carName(m, t);
       el.querySelector(".docs").innerHTML = DOCS.map(([k, ic, label]) => {
         const f = docFor(m, k, t);
-        return f ? `<a class="doc" href="${f}" target="_blank" rel="noopener"><span aria-hidden="true">${ic}</span>${label}</a>` : "";
+        return f ? `<a class="doc" data-doc="${k}" data-car="${carName(m, t)}" href="${f}" target="_blank" rel="noopener"><span aria-hidden="true">${ic}</span>${label}</a>` : "";
       }).join("");
     };
     el.querySelectorAll(".chip").forEach(c => c.onclick = () => {
       el.querySelectorAll(".chip").forEach(x => x.classList.remove("on")); c.classList.add("on"); show(+c.dataset.i);
     });
     if (m.colours) {
-      m.colours.forEach(([, f]) => { new Image().src = "images/colours/" + f; });  /* preload so switching is instant */
+      /* load the other colour photos only when someone reaches for the dots, so the page stays light */
+      let warm = false;
+      const preload = () => { if (warm) return; warm = true; m.colours.forEach(([, f]) => { new Image().src = "images/sm/colours/" + f; }); };
+      el.querySelector(".sw").addEventListener("pointerenter", preload);
+      el.querySelector(".sw").addEventListener("touchstart", preload, {passive: true});
+      el.querySelector(".sw").addEventListener("focusin", preload);
       el.querySelectorAll(".dot").forEach(d => d.onclick = () => {
         col = +d.dataset.i;
         el.querySelectorAll(".dot").forEach(x => { x.classList.toggle("on", x === d); x.setAttribute("aria-checked", x === d); });
         el.querySelector(".cname").textContent = m.colours[col][0];
         const im = el.querySelector(".pic img");
-        if (im) { im.src = "images/colours/" + m.colours[col][1]; im.alt = `${full(m)} in ${m.colours[col][0]}`; }
+        if (im) { const f = "colours/" + m.colours[col][1]; im.srcset = `images/sm/${f} 800w, images/${f} 1600w`; im.src = "images/sm/" + f; im.alt = altFor(m, m.colours[col][0]); }
       });
     }
     show(0);
@@ -272,3 +281,21 @@ const Reveal = (() => {
   return {tag};
 })();
 if (Reveal) revealTag = Reveal.tag;
+
+/* ===== analytics: what visitors tap ===== */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a, button");
+  if (!a) return;
+  const card = a.closest(".card"), car = card ? (a.dataset.car || card.querySelector(".td")?.dataset.car || [card.querySelector("h3 .brand")?.textContent, card.querySelector("h3 .nm")?.textContent].filter(Boolean).join(" ")) : "";
+  if (a.classList.contains("doc")) {
+    track({price: "price_list_click", brochure: "brochure_click", service: "service_schedule_click"}[a.dataset.doc] || "document_click", {car: a.dataset.car, file: a.getAttribute("href")});
+    return;
+  }
+  if (a.classList.contains("promo")) track("promotion_click", {car: car || "promotion card"});
+  if (a.classList.contains("reg")) track("register_interest", {car});
+  if (a.matches("[data-test-drive]")) track("test_drive_open", {car: a.dataset.car || "not chosen"});
+  if (a.id === "fSend") track("test_drive_request", {car: $("fCar").value});
+  const href = a.getAttribute("href") || "";
+  if (href.includes("wa.me") || a.id === "cWa" || a.id === "fSend")
+    track("whatsapp_click", {link_location: a.id || [...a.classList].join(" ") || "link", car});
+}, true);
