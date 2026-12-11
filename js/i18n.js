@@ -44,12 +44,14 @@ const MS = {
   "Flagship": "Perdana",
   "New": "Baharu",
   "Colour": "Warna",
-  "1.6T FWD (launch price)": "1.6T FWD (harga pelancaran)",
   "Ask for price": "Tanya harga",
   "Est.": "Anggaran",
   "/ month*": "/ bulan*",
   "Book a test drive": "Tempah pandu uji",
   "Price List": "Senarai Harga",
+  "Launch Price – until 31 Dec 2026": "Harga Pelancaran – sehingga 31 Dis 2026",
+  "1.6L turbo, 136.5 kW, 275 Nm": "1.6L turbo, 136.5 kW, 275 Nm",
+  "Front-wheel drive, locally assembled (CKD)": "Pacuan roda hadapan, dipasang tempatan (CKD)",
   "Brochure": "Brosur",
   "Service Schedule": "Jadual Servis",
   "*Monthly instalment is an estimate based on 10% down payment over 9 years at 3.0% flat interest. Final figures are subject to bank approval. Prices and promotions may change; WhatsApp us for the latest price list.":
@@ -172,11 +174,14 @@ const MS = {
   "WhatsApp or call, and get the latest price list, promotion and loan estimate for your chosen model.": "WhatsApp atau hubungi, dan dapatkan senarai harga, promosi dan anggaran pinjaman terkini untuk model pilihan anda.",
   "Call": "Hubungi",
   "OMODA | JAECOO – Independent Automotive Sales Assistance": "OMODA | JAECOO – Bantuan Jualan Automotif Bebas",
-  "Providing vehicle information, purchase assistance and sales referrals to customers across Malaysia.": "Menyediakan maklumat kenderaan, bantuan pembelian dan rujukan jualan kepada pelanggan di seluruh Malaysia.",
-  "This is an independently operated website and not the official OMODA | JAECOO Malaysia website. All prices, specifications, promotions and vehicle availability are subject to confirmation and may change without prior notice.":
-    "Ini ialah laman web yang dikendalikan secara bebas dan bukan laman web rasmi OMODA | JAECOO Malaysia. Semua harga, spesifikasi, promosi dan ketersediaan kenderaan tertakluk kepada pengesahan dan boleh berubah tanpa notis awal.",
-  "OMODA and JAECOO trademarks, vehicle images and brand materials belong to their respective owners and are used for product reference purposes only.":
-    "Tanda dagangan OMODA dan JAECOO, gambar kenderaan dan bahan jenama adalah milik pemilik masing-masing dan digunakan untuk rujukan produk sahaja.",
+  "Operating as an independent automotive sales intermediary, providing vehicle information, purchase assistance and customer referrals to authorised OMODA and JAECOO dealerships. All vehicle bookings, payments, financing arrangements and purchases are handled directly by the respective authorised dealerships.":
+    "Beroperasi sebagai perantara jualan automotif bebas, menyediakan maklumat kenderaan, bantuan pembelian dan rujukan pelanggan kepada pengedar sah OMODA dan JAECOO. Semua tempahan kenderaan, bayaran, urusan pembiayaan dan pembelian dikendalikan terus oleh pengedar sah masing-masing.",
+  "Serving customers across Malaysia, particularly in Negeri Sembilan (Seremban, Port Dickson, Rembau, Kuala Pilah, Tampin, Jelebu, Jempol, Nilai, Senawang, Bandar Sri Sendayan, Seremban 2, Mantin, Labu, Bandar Enstek, Lukut, Rantau, Pedas, Bahau, Kuala Klawang, Gemencheh and Gemas), Selangor (Sepang, Hulu Langat, Kajang, Semenyih, Beranang, Bangi, Dengkil, Salak Tinggi and Cyberjaya), Pahang (Bentong, Bera, Karak, Telemong, Pelangai, Triang and Bandar Bera), and Melaka (Alor Gajah, Jasin, Masjid Tanah, Pulau Sebang, Simpang Ampat, Durian Tunggal, Selandar and Merlimau).":
+    "Melayani pelanggan di seluruh Malaysia, terutamanya di Negeri Sembilan (Seremban, Port Dickson, Rembau, Kuala Pilah, Tampin, Jelebu, Jempol, Nilai, Senawang, Bandar Sri Sendayan, Seremban 2, Mantin, Labu, Bandar Enstek, Lukut, Rantau, Pedas, Bahau, Kuala Klawang, Gemencheh dan Gemas), Selangor (Sepang, Hulu Langat, Kajang, Semenyih, Beranang, Bangi, Dengkil, Salak Tinggi dan Cyberjaya), Pahang (Bentong, Bera, Karak, Telemong, Pelangai, Triang dan Bandar Bera), serta Melaka (Alor Gajah, Jasin, Masjid Tanah, Pulau Sebang, Simpang Ampat, Durian Tunggal, Selandar dan Merlimau).",
+  "This is an independently operated website and not the official OMODA | JAECOO Malaysia website. All vehicle prices, specifications, promotions and availability are for reference purposes only, subject to confirmation and may change without prior notice.":
+    "Ini ialah laman web yang dikendalikan secara bebas dan bukan laman web rasmi OMODA | JAECOO Malaysia. Semua harga kenderaan, spesifikasi, promosi dan ketersediaan adalah untuk rujukan sahaja, tertakluk kepada pengesahan dan boleh berubah tanpa notis awal.",
+  "OMODA and JAECOO trademarks, vehicle images and brand materials belong to their respective owners and are used for informational and product reference purposes only.":
+    "Tanda dagangan OMODA dan JAECOO, gambar kenderaan dan bahan jenama adalah milik pemilik masing-masing dan digunakan untuk tujuan maklumat dan rujukan produk sahaja.",
   "jaecooseremban.com.my. All rights reserved.": "jaecooseremban.com.my. Hak cipta terpelihara.",
 
   /* test drive form */
@@ -198,6 +203,7 @@ const MS = {
 const MS_PATTERNS = [
   [/^WhatsApp about (.+)$/, "WhatsApp tentang $1"],
   [/^(\d+) years?$/, "$1 tahun"],
+  [/^Launch Price – until (.+)$/, "Harga Pelancaran – sehingga $1"],
   [/^(.+) \(launch price\)(.*)$/, "$1 (harga pelancaran)$2"],     /* calculator and test drive lists */
 ];
 

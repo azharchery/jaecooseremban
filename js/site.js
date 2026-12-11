@@ -12,6 +12,17 @@ const priceTxt = p => p ? rm(p) : "Ask for price";
 let revealTag = null;                                           /* set by the scroll motion code at the end */
 const short = t => t.replace(/\s*\(.*\)\s*/, "").trim();        /* "1.6T FWD (launch price)" -> "1.6T FWD" for messages */
 
+/* launch prices: while running, the variant uses the launch price and remembers the normal one */
+const launchOn = l => !!l && Date.now() <= new Date(l.until + "T23:59:59+08:00").getTime();
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dayTxt = d => { const [y, mo, da] = d.split("-").map(Number); return `${da} ${MONTHS[mo - 1]} ${y}`; };
+MODELS.forEach(m => {
+  m.variants = m.variants.map(([t, p, l]) => launchOn(l) ? [t, l.price, {was:p, until:l.until, note:l.note || []}] : [t, p]);
+  /* launch notes go first in the key points, only while the launch price runs */
+  const notes = [...new Set(m.variants.flatMap(v => v[2] ? v[2].note : []))];
+  m.specs = [...notes, ...m.specs];
+});
+
 /* WhatsApp messages follow the language chosen in the header (i18n.js sets <html lang>) */
 const T = (en, ms) => document.documentElement.lang === "ms" ? ms : en;
 /* a link whose WhatsApp text is built at the moment it is tapped */
@@ -93,7 +104,10 @@ function render(fn){
     const show = (v = cur) => {
       cur = v;
       const [t, p] = m.variants[v];
-      el.querySelector(".price").textContent = priceTxt(p);
+      const ln = m.variants[v][2];
+      el.querySelector(".price").innerHTML = ln
+        ? `<s class="was">${rm(ln.was)}</s><span class="now">${rm(p)}</span><span class="lp">Launch Price – until ${dayTxt(ln.until)}</span>`
+        : priceTxt(p);
       el.querySelector(".mo").innerHTML = p ? `Est. <b>${rm(monthly(p))}</b> / month*` : "&nbsp;";
       el.querySelector(".td").dataset.car = `${full(m)} ${t}`;
       el.querySelector(".docs").innerHTML = DOCS.map(([k, ic, label]) => {
@@ -122,7 +136,7 @@ function render(fn){
 render(() => true);
 
 /* ===== loan calculator (flat rate, like a normal car loan app) ===== */
-const OPTS = MODELS.flatMap(m => m.variants.filter(v => v[1]).map(([t, p]) => ({label:`${full(m)} ${t}`, price:p})));
+const OPTS = MODELS.flatMap(m => m.variants.filter(v => v[1]).map(([t, p, ln]) => ({label:`${full(m)} ${t}${ln ? " (launch price)" : ""}`, price:p})));
 OPTS.forEach((o, i) => $("cModel").add(new Option(`${o.label} · ${rm(o.price)}`, i)));
 let dpUnit = "pct";                                     /* down payment typed as % or RM */
 const num = id => Math.max(0, parseFloat($(id).value) || 0);

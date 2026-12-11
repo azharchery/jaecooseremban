@@ -25,6 +25,9 @@ const EST = { down: 0.10, years: 9, rate: 3.0 };
    colours:  optional [colour name, file in images/colours/, swatch hex]
              the first colour is the one shown when the page opens
    variants: [variant name, price in RM]   (price 0 = "Ask for price")
+             optional launch price: [name, normal price, {price, until:"YYYY-MM-DD", note:[...]}]
+             shows the normal price crossed out + a badge until the end of that
+             day (Malaysia time), then switches back to the normal price by itself
              names as on the official price lists; never repeat the model name
    specs:    short key points shown on the card
    Prices: on-the-road without insurance, Peninsular Malaysia, as listed by
@@ -62,8 +65,9 @@ const MODELS = [
 
   {name:"C7", brand:"OMODA", type:"SUV", img:"omoda-c7.png", tag:"New",
    docs:{price:"docs/omoda-c7-price-list.pdf", brochure:"docs/omoda-c7-brochure.pdf", service:"docs/omoda-c7-service-schedule.pdf"},
-   variants:[["1.6T FWD (launch price)", 129000]],
-   specs:["Launch price for the first 1,000 deliveries by 31 Dec 2026", "Terms and conditions apply"],
+   variants:[["1.6T FWD", 140000, {price:129000, until:"2026-12-31",
+              note:["Launch price for the first 1,000 deliveries by 31 Dec 2026", "Terms and conditions apply"]}]],
+   specs:["1.6L turbo, 136.5 kW, 275 Nm", "Front-wheel drive, locally assembled (CKD)"],
    colours:[["Khaki White", "omoda-c7-khaki-white.png", "#ecebe6"], ["Carbon Crystal Black", "omoda-c7-carbon-crystal-black.png", "#1d1e21"], ["Moonlight Silver", "omoda-c7-moonlight-silver.png", "#a8b3bd"]]},
 
   {name:"C9", brand:"OMODA", type:"SUV", img:"omoda-c9.png",
