@@ -251,9 +251,14 @@ h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
 @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
 .btn.td{background:transparent!important;color:#fff!important;border:1.5px solid rgba(0,194,255,.45);box-shadow:none!important}
 .btn.td:hover{background:rgba(0,194,255,.08)!important}
-.bro{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.86rem;font-weight:600;color:var(--light);padding:6px 0 0}
-.bro svg{width:16px;height:16px}
-.bro:hover{text-decoration:underline}
+
+/* document buttons on the card (price list, brochure, service schedule) */
+.docs{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.docs:empty{display:none}
+.doc{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:999px;font-size:.72rem;letter-spacing:-.01em;font-weight:600;color:#7fe0ff;background:rgba(0,194,255,.08);border:1px solid rgba(0,194,255,.3);white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.doc span{font-size:.78rem;line-height:1}
+.doc:hover{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;color:#fff}
+@media (max-width:1100px){.docs{flex-wrap:nowrap;gap:4px}.doc{flex:1 1 auto;justify-content:center;padding:0 6px;font-size:.68rem;gap:3px}.doc span{font-size:.7rem}}
 
 /* glass panels elsewhere (protonn9 .step / .dx-card) */
 .why>div{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(0,194,255,.22);border-radius:24px;transition:transform .35s,border-color .35s}
@@ -320,23 +325,6 @@ h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
 .lg-p{background:linear-gradient(90deg,#00c2ff,#6a5cff)}
 .lg-i{background:rgba(255,255,255,.2)}
 
-/* service & maintenance table */
-.svc-wrap{margin-top:36px;overflow-x:auto;border:1px solid rgba(0,194,255,.22);border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015))}
-.svc{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
-.svc th,.svc td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-.svc thead th{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--light);font-weight:700}
-.svc tbody tr:last-child>*{border-bottom:0}
-.svc tbody tr:hover{background:rgba(0,194,255,.05)}
-.svc tbody th{font-size:1.05rem;white-space:nowrap}
-.svc tbody th small{display:block;font:700 .64rem Inter,sans-serif;letter-spacing:.18em;color:var(--mute)}
-.svc td{color:var(--mute)}
-.svc td b{color:var(--txt);font-weight:600}
-.pdfs{white-space:nowrap}
-.pdfs a{display:inline-flex;align-items:center;gap:5px;color:var(--light);font-weight:600;margin-right:14px}
-.pdfs a svg{width:15px;height:15px}
-.pdfs a:hover{text-decoration:underline}
-.svc-note{font-size:.82rem;color:var(--mute);margin:16px 0 28px;max-width:820px}
-
 /* scroll reveal (same as protonn9; js adds .rv-on, nothing is hidden without JS) */
 .rv-on [data-rv]{opacity:0;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;transition-delay:var(--rv-d,0ms)}
 .rv-on [data-rv="up"]{transform:translateY(42px)}
@@ -366,4 +354,11 @@ h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
   .res{padding:22px}
   .res-grid{grid-template-columns:1fr}
   .donut-box{order:-1}
+}
+@media (max-width:360px){
+  .logo img{height:10px}
+  .nav{gap:8px}
+  .lang-bar button{padding:5px 7px}
+  .card{padding:18px}
+  .docs{flex-wrap:wrap}
 }

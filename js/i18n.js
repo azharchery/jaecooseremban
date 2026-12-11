@@ -11,7 +11,6 @@ const MS = {
   /* header, promo strip, hero */
   "Models": "Model",
   "Loan Calculator": "Kalkulator Pinjaman",
-  "Service": "Servis",
   "How to Buy": "Cara Membeli",
   "FAQ": "Soalan Lazim",
   "Contact": "Hubungi",
@@ -51,7 +50,9 @@ const MS = {
   "Est.": "Anggaran",
   "/ month*": "/ bulan*",
   "Book a test drive": "Tempah pandu uji",
-  "Download Brochure": "Muat Turun Brosur",
+  "Price List": "Senarai Harga",
+  "Brochure": "Brosur",
+  "Service Schedule": "Jadual Servis",
   "*Monthly instalment is an estimate based on 10% down payment over 9 years at 3.0% flat interest. Final figures are subject to bank approval. Prices and promotions may change; WhatsApp us for the latest price list.":
     "*Ansuran bulanan ialah anggaran berdasarkan bayaran pendahuluan 10% selama 9 tahun pada faedah rata 3.0%. Angka sebenar tertakluk kepada kelulusan bank. Harga dan promosi boleh berubah; WhatsApp kami untuk senarai harga terkini.",
   /* card key points */
@@ -141,21 +142,6 @@ const MS = {
   "Check my eligibility": "Semak kelayakan saya",
   "Estimate only. Final rate subject to bank approval.": "Anggaran sahaja. Kadar akhir tertakluk kepada kelulusan bank.",
 
-  /* service & maintenance */
-  "AFTER-SALES": "SELEPAS JUALAN",
-  "Service & Maintenance": "Servis & Penyelenggaraan",
-  "Service intervals from the official OMODA | JAECOO Malaysia maintenance schedules. Service is due at the mileage or the time shown, whichever comes first.":
-    "Jadual servis daripada jadual penyelenggaraan rasmi OMODA | JAECOO Malaysia. Servis perlu dibuat pada jarak atau tempoh yang ditunjukkan, mengikut mana yang lebih awal.",
-  "Model": "Model",
-  "First service": "Servis pertama",
-  "Then every": "Kemudian setiap",
-  "Official schedule": "Jadual rasmi",
-  "Schedule": "Jadual",
-  "Wheel alignment and balancing are recommended every 10,000 km (J5 EV: every 20,000 km). Parts, prices and labour follow the official schedule and may change.":
-    "Penjajaran dan imbangan tayar disyorkan setiap 10,000 km (J5 EV: setiap 20,000 km). Alat ganti, harga dan upah mengikut jadual rasmi dan boleh berubah.",
-  "Book a service enquiry": "Tempah pertanyaan servis",
-  "View official schedule": "Lihat jadual rasmi",
-
   /* how to buy */
   "HOW TO BUY": "CARA MEMBELI",
   "4 simple steps": "4 langkah mudah",
@@ -170,8 +156,8 @@ const MS = {
   /* FAQ */
   "Common questions": "Soalan lazim",
   "How often does my car need a service?": "Berapa kerap kereta saya perlu diservis?",
-  "Most models every 10,000 km or 6 months, whichever comes first. J5 EV every 20,000 km or 12 months; J7 PHEV every 10,000 km or 12 months. The first service is at 1,000 km or 1 month. See the Service & Maintenance section for each model.":
-    "Kebanyakan model setiap 10,000 km atau 6 bulan, mengikut mana yang lebih awal. J5 EV setiap 20,000 km atau 12 bulan; J7 PHEV setiap 10,000 km atau 12 bulan. Servis pertama pada 1,000 km atau 1 bulan. Lihat bahagian Servis & Penyelenggaraan untuk setiap model.",
+  "Most models every 10,000 km or 6 months, whichever comes first. J5 EV every 20,000 km or 12 months; J7 PHEV every 10,000 km or 12 months. The first service is at 1,000 km or 1 month. Tap \"Service Schedule\" on any model card for the full schedule.":
+    "Kebanyakan model setiap 10,000 km atau 6 bulan, mengikut mana yang lebih awal. J5 EV setiap 20,000 km atau 12 bulan; J7 PHEV setiap 10,000 km atau 12 bulan. Servis pertama pada 1,000 km atau 1 bulan. Tekan \"Jadual Servis\" pada mana-mana kad model untuk jadual penuh.",
   "Can I book a test drive?": "Boleh saya tempah pandu uji?",
   "Yes. Tap \"Book a test drive\", choose your model and a time that suits you, and we confirm on WhatsApp.": "Boleh. Tekan \"Tempah pandu uji\", pilih model dan masa yang sesuai, dan kami sahkan melalui WhatsApp.",
   "What documents do I need for a car loan?": "Apakah dokumen yang diperlukan untuk pinjaman kereta?",
@@ -211,8 +197,6 @@ const MS = {
 };
 /* text built by the page code */
 const MS_PATTERNS = [
-  [/^([\d,]+) km or (\d+) months?$/, "$1 km atau $2 bulan"],
-  [/^([\d,]+) km or (\d+) months? \(free\)$/, "$1 km atau $2 bulan (percuma)"],
   [/^WhatsApp about (.+)$/, "WhatsApp tentang $1"],
   [/^(\d+) years?$/, "$1 tahun"],
   [/^(.+) \(launch price\)(.*)$/, "$1 (harga pelancaran)$2"],     /* calculator and test drive lists */

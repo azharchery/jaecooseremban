@@ -30,8 +30,6 @@ const hello = () => T(`Hi ${AGENT.name}, I'm interested in an OMODA / JAECOO car
                       `Hai ${AGENT.name}, saya berminat dengan kereta OMODA / JAECOO. Boleh kongsikan senarai harga dan promosi terkini?`);
 ["heroWa", "ctWa", "floatWa"].forEach(id => waLink($(id), hello));
 waLink($("promoWa"), () => promoMsg("OMODA | JAECOO models"));
-waLink($("svcWa"), () => T(`Hi ${AGENT.name}, I'd like to make a service enquiry.\nCar model: \nMileage (km): \nPreferred date: `,
-                           `Hai ${AGENT.name}, saya ingin membuat pertanyaan servis.\nModel kereta: \nBacaan odometer (km): \nTarikh pilihan: `));
 $("ctTel").href = "tel:+" + AGENT.phone;
 $("yr").textContent = new Date().getFullYear();
 $("stModels").textContent = MODELS.length;
@@ -48,6 +46,11 @@ function pic(file, alt, label){
   i.onerror = () => i.replaceWith(Object.assign(document.createElement("div"), {className:"ph", textContent:label}));
   return i;
 }
+
+/* ===== documents on the cards (files in docs/, paths in data.js) ===== */
+const DOCS = [["price", "📄", "Price List"], ["brochure", "📘", "Brochure"], ["service", "🔧", "Service Schedule"]];
+/* a path for the whole model, or {variant name: path} that follows the chosen variant chip */
+const docFor = (m, k, variant) => { const d = m.docs && m.docs[k]; return !d ? "" : typeof d === "string" ? d : (d[variant] || ""); };
 
 /* ===== model tabs and cards ===== */
 const FILTERS = [["All", () => true], ["JAECOO", m => m.brand === "JAECOO"], ["OMODA", m => m.brand === "OMODA"], ["EV & PHEV", m => m.type !== "SUV"]];
@@ -70,12 +73,12 @@ function render(fn){
       <div class="chips">${m.variants.map((v, i) => `<button class="chip${i ? "" : " on"}" data-i="${i}">${v[0]}</button>`).join("")}</div>
       <div class="price"></div>
       <div class="mo"></div>
+      <div class="docs"></div>
       <ul class="specs">${m.specs.map(s => `<li>${s}</li>`).join("")}</ul>
       <div class="acts">
         <a class="btn promo full">${TAG_SVG}<span>Check Current Promotion</span></a>
         <div class="acts-row"><a class="wa-btn" aria-label="WhatsApp about ${full(m)}">${WA_SVG}</a>
         <button class="btn td" data-test-drive>Book a test drive</button></div>
-        ${m.brochure ? `<a class="bro" href="${m.brochure}" target="_blank" rel="noopener">${DL_SVG}<span>Download Brochure</span></a>` : ""}
       </div>`;
     const img0 = m.colours ? "colours/" + m.colours[0][1] : m.img;
     el.querySelector(".pic").append(pic(img0, `${full(m)}${m.colours ? " in " + m.colours[0][0] : ""}`, full(m).toUpperCase()));
@@ -93,6 +96,10 @@ function render(fn){
       el.querySelector(".price").textContent = priceTxt(p);
       el.querySelector(".mo").innerHTML = p ? `Est. <b>${rm(monthly(p))}</b> / month*` : "&nbsp;";
       el.querySelector(".td").dataset.car = `${full(m)} ${t}`;
+      el.querySelector(".docs").innerHTML = DOCS.map(([k, ic, label]) => {
+        const f = docFor(m, k, t);
+        return f ? `<a class="doc" href="${f}" target="_blank" rel="noopener"><span aria-hidden="true">${ic}</span>${label}</a>` : "";
+      }).join("");
     };
     el.querySelectorAll(".chip").forEach(c => c.onclick = () => {
       el.querySelectorAll(".chip").forEach(x => x.classList.remove("on")); c.classList.add("on"); show(+c.dataset.i);
@@ -165,14 +172,6 @@ $("cWa").onclick = () => {
 $("cModel").value = "0"; $("cPrice").value = OPTS[0].price;
 showUnit(); calc();
 
-/* ===== service & maintenance ===== */
-MODELS.forEach(m => {
-  if (!m.service) return;
-  const [first, every, pdfs] = m.service;
-  $("svcRows").insertAdjacentHTML("beforeend", `<tr><th scope="row"><small>${m.brand}</small>${m.name}</th><td>${first}</td><td><b>${every}</b></td>
-    <td class="pdfs">${pdfs.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${DL_SVG}<span>${n === "Schedule" ? "PDF" : n}</span></a>`).join("")}</td></tr>`);
-});
-
 /* ===== FAQ ===== */
 FAQ.forEach(([q, a]) => $("faqList").insertAdjacentHTML("beforeend", `<details class="qa"><summary>${q}</summary><p>${a}</p></details>`));
 
@@ -214,8 +213,8 @@ const Reveal = (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (still || !("IntersectionObserver" in window)) return null;
   const RULES = [
-    ["main h2, main .kick, main .sub, .fine, .tabs, .svc-note", "up"],
-    [".card, .why > div, .steps > div, .calc, .svc-wrap, .qa, .promo-card", "up"],
+    ["main h2, main .kick, main .sub, .fine, .tabs ", "up"],
+    [".card, .why > div, .steps > div, .calc, .qa, .promo-card", "up"],
   ];
   const STAGGER = ".grid, .why, .steps";
   document.documentElement.classList.add("rv-on");
