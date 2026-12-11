@@ -79,6 +79,11 @@ img{max-width:100%;display:block}
 .pic{margin:26px 0 14px}
 .pic img,.pic .ph{width:100%;aspect-ratio:16/9;object-fit:contain}
 .ph{display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#1d2321,#131715);color:#4d5551;font-weight:800;letter-spacing:.12em;font-size:.95rem;text-align:center;padding:10px}
+.sw{display:flex;align-items:center;gap:9px;margin:-4px 0 14px}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid var(--card);box-shadow:0 0 0 1px rgba(255,255,255,.28);padding:0;transition:box-shadow .2s}
+.dot.on{box-shadow:0 0 0 2px var(--acc)}
+.dot:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cname{font-size:.82rem;color:var(--mute);margin-left:4px}
 .brand{font-size:.72rem;letter-spacing:.2em;color:var(--acc);font-weight:700}
 .card h3{font-size:1.6rem;font-weight:800;margin:2px 0 12px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}

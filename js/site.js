@@ -46,6 +46,7 @@ function render(fn){
     const el = document.createElement("article"); el.className = "card";
     el.innerHTML = `${m.tag ? `<span class="badge">${m.tag}</span>` : ""}
       <div class="pic"></div>
+      ${m.colours ? `<div class="sw" role="radiogroup" aria-label="Colour">${m.colours.map(([n, , hex], i) => `<button class="dot${i ? "" : " on"}" style="--c:${hex}" data-i="${i}" role="radio" aria-checked="${!i}" aria-label="${n}" title="${n}"></button>`).join("")}<span class="cname">${m.colours[0][0]}</span></div>` : ""}
       <p class="brand">${m.brand}</p><h3>${m.name}</h3>
       <div class="chips">${m.variants.map((v, i) => `<button class="chip${i ? "" : " on"}" data-i="${i}">${v[0]}</button>`).join("")}</div>
       <div class="price"></div>
@@ -53,17 +54,32 @@ function render(fn){
       <ul class="specs">${m.specs.map(s => `<li>${s}</li>`).join("")}</ul>
       <div class="acts"><a class="wa-btn" target="_blank" rel="noopener" aria-label="WhatsApp about ${full(m)}">${WA_SVG}</a>
       <button class="btn td" data-test-drive>Book a test drive</button></div>`;
-    el.querySelector(".pic").append(pic(m.img, `${full(m)}`, full(m).toUpperCase()));
-    const show = v => {
+    const img0 = m.colours ? "colours/" + m.colours[0][1] : m.img;
+    el.querySelector(".pic").append(pic(img0, `${full(m)}${m.colours ? " in " + m.colours[0][0] : ""}`, full(m).toUpperCase()));
+    let cur = 0, col = 0;
+    const show = (v = cur) => {
+      cur = v;
       const [t, p] = m.variants[v];
+      const c = m.colours ? ` in ${m.colours[col][0]}` : "";
       el.querySelector(".price").textContent = priceTxt(p);
       el.querySelector(".mo").innerHTML = p ? `Est. <b>${rm(monthly(p))}</b> / month*` : "&nbsp;";
-      el.querySelector(".wa-btn").href = wa(`Hi ${AGENT.name}, I'm interested in the ${full(m)} ${t}${p ? ` (${rm(p)})` : ""}. Can you share more details and the latest promotion?`);
+      el.querySelector(".wa-btn").href = wa(`Hi ${AGENT.name}, I'm interested in the ${full(m)} ${t}${c}${p ? ` (${rm(p)})` : ""}. Can you share more details and the latest promotion?`);
       el.querySelector(".td").dataset.car = `${full(m)} ${t}`;
     };
     el.querySelectorAll(".chip").forEach(c => c.onclick = () => {
       el.querySelectorAll(".chip").forEach(x => x.classList.remove("on")); c.classList.add("on"); show(+c.dataset.i);
     });
+    if (m.colours) {
+      m.colours.forEach(([, f]) => { new Image().src = "images/colours/" + f; });  /* preload so switching is instant */
+      el.querySelectorAll(".dot").forEach(d => d.onclick = () => {
+        col = +d.dataset.i;
+        el.querySelectorAll(".dot").forEach(x => { x.classList.toggle("on", x === d); x.setAttribute("aria-checked", x === d); });
+        el.querySelector(".cname").textContent = m.colours[col][0];
+        const im = el.querySelector(".pic img");
+        if (im) { im.src = "images/colours/" + m.colours[col][1]; im.alt = `${full(m)} in ${m.colours[col][0]}`; }
+        show();
+      });
+    }
     show(0);
     $("grid").append(el);
   });
