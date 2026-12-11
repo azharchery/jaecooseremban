@@ -10,7 +10,7 @@ const TAG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const full = m => `${m.brand} ${m.name}`;
 const priceTxt = p => p ? rm(p) : "Ask for price";
 let revealTag = null;                                           /* set by the scroll motion code at the end */
-const short = t => t.replace(/\s*\(.*\)\s*/, "").trim();        /* "Standard (launch price)" -> "Standard" for messages */
+const short = t => t.replace(/\s*\(.*\)\s*/, "").trim();        /* "1.6T FWD (launch price)" -> "1.6T FWD" for messages */
 
 /* WhatsApp messages follow the language chosen in the header (i18n.js sets <html lang>) */
 const T = (en, ms) => document.documentElement.lang === "ms" ? ms : en;

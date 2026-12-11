@@ -25,6 +25,7 @@ const EST = { down: 0.10, years: 9, rate: 3.0 };
    colours:  optional [colour name, file in images/colours/, swatch hex]
              the first colour is the one shown when the page opens
    variants: [variant name, price in RM]   (price 0 = "Ask for price")
+             names as on the official price lists; never repeat the model name
    specs:    short key points shown on the card
    Prices: on-the-road without insurance, Peninsular Malaysia, as listed by
    OMODA | JAECOO Malaysia (Dec 2026). Check the official price list PDFs
@@ -33,12 +34,12 @@ const EST = { down: 0.10, years: 9, rate: 3.0 };
 const MODELS = [
   {name:"J5", brand:"JAECOO", type:"SUV", img:"jaecoo-j5.png", tag:"Best value",
    docs:{price:"docs/jaecoo-j5-price-list.pdf", brochure:"docs/jaecoo-j5-brochure.pdf", service:"docs/jaecoo-j5-service-schedule.pdf"},
-   variants:[["1.5T", 108000]],
+   variants:[["1.5T 2WD", 108000]],
    specs:["1.5L turbo, 147 PS", "B-segment SUV, locally assembled", "18\" alloy wheels"]},
 
   {name:"J5 EV", brand:"JAECOO", type:"EV", img:"jaecoo-j5-ev.png", tag:"Electric",
    docs:{price:"docs/jaecoo-j5-ev-price-list.pdf", brochure:"docs/jaecoo-j5-ev-brochure.pdf", service:"docs/jaecoo-j5-ev-service-schedule.pdf"},
-   variants:[["Standard", 118800]],
+   variants:[["FWD", 118800]],
    specs:["100% electric, 211 PS", "Up to 461 km range (NEDC)", "Colours: Alpine Green, Fjord Grey, Carbon Crystal Black"],
    colours:[["Fjord Grey", "jaecoo-j5-ev-fjord-grey.png", "#9b9792"], ["Alpine Green", "jaecoo-j5-ev-alpine-green.png", "#3f7d78"], ["Carbon Crystal Black", "jaecoo-j5-ev-carbon-crystal-black.png", "#1d1e21"]]},
 
@@ -49,7 +50,7 @@ const MODELS = [
 
   {name:"J7 PHEV", brand:"JAECOO", type:"PHEV", img:"jaecoo-j7-phev.png", tag:"Plug-in hybrid",
    docs:{price:"docs/jaecoo-j7-phev-price-list.pdf", brochure:"docs/jaecoo-j7-phev-brochure.pdf", service:"docs/jaecoo-j7-phev-service-schedule.pdf"},
-   variants:[["Standard", 158800]],
+   variants:[["SHS-P FWD", 158800]],
    specs:["Plug-in hybrid SUV", "Drive on electric for daily trips", "Petrol engine for long journeys"]},
 
   {name:"J8", brand:"JAECOO", type:"SUV", img:"jaecoo-j8.png", tag:"Flagship",
@@ -61,19 +62,20 @@ const MODELS = [
 
   {name:"C7", brand:"OMODA", type:"SUV", img:"omoda-c7.png", tag:"New",
    docs:{price:"docs/omoda-c7-price-list.pdf", brochure:"docs/omoda-c7-brochure.pdf", service:"docs/omoda-c7-service-schedule.pdf"},
-   variants:[["Standard (launch price)", 129000]],
+   variants:[["1.6T FWD (launch price)", 129000]],
    specs:["Launch price for the first 1,000 deliveries by 31 Dec 2026", "Terms and conditions apply"],
    colours:[["Khaki White", "omoda-c7-khaki-white.png", "#ecebe6"], ["Carbon Crystal Black", "omoda-c7-carbon-crystal-black.png", "#1d1e21"], ["Moonlight Silver", "omoda-c7-moonlight-silver.png", "#a8b3bd"]]},
 
   {name:"C9", brand:"OMODA", type:"SUV", img:"omoda-c9.png",
-   docs:{price:{"2WD":"docs/omoda-c9-2wd-price-list.pdf"}, brochure:"docs/omoda-c9-brochure.pdf", service:{"2WD":"docs/omoda-c9-2wd-service-schedule.pdf"}},
-   variants:[["2WD", 168800]],
-   specs:["Premium flagship SUV", "2.0L turbo, 257 hp, 400 Nm (2WD)", "Matte Grey is an extra RM 3,000"],
+   docs:{price:{"2WD":"docs/omoda-c9-2wd-price-list.pdf", "AWD":"docs/omoda-c9-awd-price-list.pdf"}, brochure:"docs/omoda-c9-brochure.pdf",
+        service:{"2WD":"docs/omoda-c9-2wd-service-schedule.pdf", "AWD":"docs/omoda-c9-awd-service-schedule.pdf"}},
+   variants:[["2WD", 168800], ["AWD", 188800]],
+   specs:["Premium flagship SUV", "2.0L turbo, 257 hp, 400 Nm", "Matte colours are an extra RM 3,000"],
    colours:[["Matte Grey", "omoda-c9-matte-grey.png", "#77797c"], ["Carbon Crystal Black", "omoda-c9-carbon-crystal-black.png", "#1d1e21"], ["Khaki White", "omoda-c9-khaki-white.png", "#ecebe6"]]},
 
   {name:"C9 PHEV", brand:"OMODA", type:"PHEV", img:"omoda-c9-phev.png", tag:"Plug-in hybrid",
    docs:{price:"docs/omoda-c9-phev-price-list.pdf", brochure:"docs/omoda-c9-phev-brochure.pdf", service:"docs/omoda-c9-phev-service-schedule.pdf"},
-   variants:[["AWD", 208800]],
+   variants:[["SHS-P AWD", 208800]],
    specs:["395 kW / 650 Nm system output", "Up to 169 km electric range (NEDC)", "0–100 km/h in 4.9s"],
    colours:[["Matte Grey", "omoda-c9-phev-matte-grey.png", "#77797c"], ["Carbon Crystal Black", "omoda-c9-phev-carbon-crystal-black.png", "#1d1e21"], ["Khaki White", "omoda-c9-phev-khaki-white.png", "#ecebe6"]]},
 ];
