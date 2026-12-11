@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://jaecooseremban.com.my/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://jaecooseremban.com.my/images/hero.jpg">
-<meta name="theme-color" content="#07080a">
+<meta name="theme-color" content="#04060b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -38,15 +38,6 @@
 </header>
 
 <main id="top">
-
-<!-- PROMO STRIP -->
-<div class="promo-strip">
-  <div class="wrap">
-    <span class="pulse" aria-hidden="true"></span>
-    <p>Year-end promotions available – ask for the latest discount &amp; rebate</p>
-    <a class="btn sm promo" id="promoWa"><span class="wa-ic"></span><span>Check Current Promotion</span></a>
-  </div>
-</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -94,51 +85,75 @@
 </section>
 
 <!-- LOAN CALCULATOR -->
+<!-- PROMOTION -->
+<section class="promo-sec" id="promo">
+  <div class="wrap">
+    <div class="promo-card">
+      <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>LIMITED TIME</span>
+      <h2>Year-End <span>Promotion</span></h2>
+      <p>Ask for the latest discount &amp; rebate on any OMODA | JAECOO model</p>
+      <a class="btn promo" id="promoWa"><span class="wa-ic"></span><span>Check Current Promotion</span></a>
+    </div>
+  </div>
+</section>
+
 <section id="calc" class="sec">
   <div class="wrap">
     <p class="kick">LOAN CALCULATOR</p>
     <h2>Work out your monthly instalment</h2>
     <div class="calc">
-      <div>
+      <form class="cform" id="cForm" novalidate>
         <div class="f">
-          <label for="cModel">Car model</label>
+          <label for="cModel">Car model <em>(optional)</em></label>
           <select id="cModel"><option value="">Select your car model</option></select>
         </div>
         <div class="f">
-          <label for="cDp">Down payment
-            <span class="dp-in">
-              <span class="seg" id="dpSeg" role="group" aria-label="Down payment unit"><button type="button" data-u="pct">%</button><button type="button" data-u="rm">RM</button></span>
-              <span class="num"><span id="dpPre">RM</span><input id="cDp" type="number" min="0" max="100" step="0.5" value="10"><span id="dpSuf">%</span></span>
-            </span>
-          </label>
-          <p class="hint">Key in a percentage of the car price or an amount in RM.</p>
+          <label for="cPrice">Car Price (RM)</label>
+          <div class="in"><span>RM</span><input id="cPrice" type="number" inputmode="decimal" min="0" step="100" placeholder="e.g. 108000"></div>
         </div>
         <div class="f">
-          <label for="cAmt">Loan amount <span class="num"><span>RM</span><input id="cAmtN" type="number" min="0" max="250000" step="1" value="100000"></span></label>
-          <input id="cAmt" type="range" min="0" max="250000" step="100" value="100000">
-          <p class="hint">Car price minus down payment. Updates automatically; you can also adjust it here.</p>
+          <label for="cDp">Down Payment</label>
+          <div class="dp-row">
+            <div class="in"><span id="dpPre">RM</span><input id="cDp" type="number" inputmode="decimal" min="0" step="0.5" value="10"><span id="dpSuf">%</span></div>
+            <span class="seg" id="dpSeg" role="group" aria-label="Down payment unit"><button type="button" data-u="rm">RM</button><button type="button" data-u="pct">%</button></span>
+          </div>
         </div>
         <div class="f">
-          <label for="cRate">Interest rate (per year) <span class="num"><input id="cRateN" type="number" min="0" max="10" step="0.05" value="3"><span>%</span></span></label>
-          <input id="cRate" type="range" min="0" max="10" step="0.05" value="3">
+          <label for="cYrs">Loan Tenure (years)</label>
+          <select id="cYrs"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option selected>9</option></select>
         </div>
         <div class="f">
-          <label for="cYrs">Loan tenure <span class="num"><input id="cYrsN" type="number" min="1" max="9" step="1" value="9"><span>yrs</span></span></label>
-          <input id="cYrs" type="range" min="1" max="9" step="1" value="9">
+          <label for="cRate">Interest Rate (% per year)</label>
+          <div class="in"><input id="cRate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="3.00"><span>%</span></div>
         </div>
+        <button class="btn calc-go" type="submit">Calculate</button>
         <p class="hint">Flat rate: interest is charged on the full loan amount for the whole tenure, standard for car loans in Malaysia.</p>
-      </div>
-      <div class="res">
-        <small>Estimated monthly repayment</small>
-        <div class="big"><span>RM</span><b id="cOut">0</b></div>
-        <div class="row"><span>Car</span><b id="rCar">Not selected</b></div>
-        <div class="row"><span>Car price</span><b id="rPrice">-</b></div>
-        <div class="row"><span>Down payment</span><b id="rDp">-</b></div>
-        <div class="row"><span>Loan amount</span><b id="rLoan">-</b></div>
-        <div class="row"><span>Total interest</span><b id="rInt">-</b></div>
-        <div class="row tot"><span>Total payable</span><b id="rTot">-</b></div>
-        <button class="btn wa full" id="cWa"><span class="wa-ic"></span>Check my eligibility on WhatsApp</button>
-        <p class="disc">Estimate only, not a financing offer.</p>
+      </form>
+      <div class="res" aria-live="polite">
+        <small>Monthly Installment</small>
+        <div class="big"><span>RM</span><b id="cOut">0.00</b></div>
+        <div class="res-grid">
+          <div class="rows">
+            <div class="row"><span>Down Payment</span><b id="rDp">-</b></div>
+            <div class="row"><span>Total Loan Amount</span><b id="rLoan">-</b></div>
+            <div class="row"><span>Interest Rate</span><b id="rRate">-</b></div>
+            <div class="row"><span>Loan Tenure</span><b id="rYrs">-</b></div>
+            <div class="row"><span>Total Payment</span><b id="rTot">-</b></div>
+            <div class="row"><span>Total Interest Paid</span><b id="rInt">-</b></div>
+          </div>
+          <div class="donut-box">
+            <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="Principal vs Interest">
+              <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset="1" stop-color="#6a5cff"/></linearGradient></defs>
+              <circle cx="60" cy="60" r="46" class="d-int"/>
+              <circle cx="60" cy="60" r="46" class="d-pri" id="dPri" pathLength="100" stroke-dasharray="0 100"/>
+              <text x="60" y="57" text-anchor="middle" class="d-pct" id="dPct">0%</text>
+              <text x="60" y="73" text-anchor="middle" class="d-lbl">Principal</text>
+            </svg>
+            <ul class="legend"><li><i class="lg-p"></i>Principal</li><li><i class="lg-i"></i>Interest</li></ul>
+          </div>
+        </div>
+        <button class="btn wa full" id="cWa" type="button"><span class="wa-ic"></span>Check my eligibility</button>
+        <p class="disc">Estimate only. Final rate subject to bank approval.</p>
       </div>
     </div>
   </div>

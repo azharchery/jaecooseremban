@@ -114,62 +114,55 @@ function render(fn){
 }
 render(() => true);
 
-/* ===== loan calculator ===== */
+/* ===== loan calculator (flat rate, like a normal car loan app) ===== */
 const OPTS = MODELS.flatMap(m => m.variants.filter(v => v[1]).map(([t, p]) => ({label:`${full(m)} ${t}`, price:p})));
 OPTS.forEach((o, i) => $("cModel").add(new Option(`${o.label} · ${rm(o.price)}`, i)));
 let dpUnit = "pct";                                     /* down payment typed as % or RM */
-const car = () => OPTS[$("cModel").value];
-const dpRM = () => {
-  const o = car(), v = Math.max(0, +$("cDp").value || 0);
-  return dpUnit === "pct" ? (o ? o.price * Math.min(v, 100) / 100 : 0) : (o ? Math.min(v, o.price) : v);
-};
-const dpPct = () => { const o = car(); return o ? dpRM() / o.price * 100 : 0; };
-const setLoan = v => { $("cAmt").value = $("cAmtN").value = Math.max(0, Math.round(v)); };
-const fromDp = () => { const o = car(); if (o) setLoan(o.price - dpRM()); calc(); };
+const num = id => Math.max(0, parseFloat($(id).value) || 0);
+const model = () => OPTS[$("cModel").value];
+const dpRM = () => { const price = num("cPrice"), v = num("cDp"); return dpUnit === "pct" ? price * Math.min(v, 100) / 100 : Math.min(v, price); };
 const showUnit = () => {
   $("dpSeg").querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.u === dpUnit); b.setAttribute("aria-pressed", b.dataset.u === dpUnit); });
   $("dpPre").hidden = dpUnit !== "rm"; $("dpSuf").hidden = dpUnit !== "pct";
-  $("cDp").max = dpUnit === "pct" ? 100 : 500000; $("cDp").step = dpUnit === "pct" ? 0.5 : 100;
+  $("cDp").step = dpUnit === "pct" ? 0.5 : 100;
 };
 $("dpSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
   if (b.dataset.u === dpUnit) return;
-  const o = car(), r = dpRM(), was = +$("cDp").value || 0;
+  const price = num("cPrice"), r = dpRM();
   dpUnit = b.dataset.u;
-  $("cDp").value = dpUnit === "rm" ? Math.round(o ? r : was) : (o ? +(r / o.price * 100).toFixed(1) : 10);
-  showUnit(); fromDp();
+  $("cDp").value = dpUnit === "rm" ? Math.round(r) : (price ? +(r / price * 100).toFixed(1) : 10);
+  showUnit(); calc();
 });
-$("cDp").oninput = fromDp;
-[["cAmt","cAmtN"],["cRate","cRateN"],["cYrs","cYrsN"]].forEach(([r, n]) => {
-  $(r).oninput = () => { $(n).value = $(r).value; changed(r); };
-  $(n).oninput = () => { $(r).value = $(n).value; changed(r); };
-});
-/* typing the loan amount directly moves the down payment to match */
-function changed(which){
-  const o = car();
-  if (which === "cAmt" && o) {
-    const d = Math.max(0, o.price - (+$("cAmtN").value || 0));
-    $("cDp").value = dpUnit === "rm" ? Math.round(d) : +(d / o.price * 100).toFixed(1);
-  }
-  calc();
-}
-$("cModel").onchange = fromDp;
+$("cModel").onchange = () => { const o = model(); if (o) $("cPrice").value = o.price; calc(); };
+/* typing a different price means it is no longer the chosen model's price */
+$("cPrice").oninput = () => { const o = model(); if (o && num("cPrice") !== o.price) $("cModel").value = ""; };
+let last = null;
 function calc(){
-  const o = car();
-  const loan = +$("cAmtN").value || 0, r = +$("cRateN").value || 0, y = Math.min(9, Math.max(1, +$("cYrsN").value || 1));
-  const int = loan * r / 100 * y, tot = loan + int;
-  $("cOut").textContent = (tot / (y * 12)).toLocaleString("en-MY", {minimumFractionDigits:2, maximumFractionDigits:2});
-  $("rCar").textContent = o ? o.label : "Not selected";
-  $("rPrice").textContent = o ? rm(o.price) : "-";
-  $("rDp").textContent = o ? `${rm(dpRM())} (${+dpPct().toFixed(1)}%)` : "-";
+  const price = num("cPrice"), dp = dpRM(), loan = Math.max(0, price - dp);
+  const r = num("cRate"), y = Math.min(9, Math.max(1, +$("cYrs").value || 9));
+  const int = loan * r / 100 * y, tot = loan + int, mo = y ? tot / (y * 12) : 0;
+  const pct = price ? dp / price * 100 : 0;
+  last = {price, dp, pct, loan, r, y, int, tot, mo};
+  $("cOut").textContent = mo.toLocaleString("en-MY", {minimumFractionDigits:2, maximumFractionDigits:2});
+  $("rDp").textContent = price ? `${rm2(dp)} (${+pct.toFixed(1)}%)` : "-";
   $("rLoan").textContent = rm2(loan);
-  $("rInt").textContent = rm2(int);
+  $("rRate").textContent = `${r.toFixed(2)}%`;
+  $("rYrs").textContent = `${y} ${y > 1 ? "years" : "year"}`;   /* i18n.js translates */
   $("rTot").textContent = rm2(tot);
+  $("rInt").textContent = rm2(int);
+  const share = tot ? loan / tot * 100 : 0;
+  $("dPri").setAttribute("stroke-dasharray", `${share.toFixed(2)} ${(100 - share).toFixed(2)}`);
+  $("dPct").textContent = tot ? Math.round(share) + "%" : "0%";
 }
+$("cForm").onsubmit = e => { e.preventDefault(); calc(); $("cOut").closest(".res").classList.remove("pop"); void $("cOut").offsetWidth; $("cOut").closest(".res").classList.add("pop"); };
 $("cWa").onclick = () => {
-  const o = car(), dp = o ? `${rm(dpRM())} (${+dpPct().toFixed(1)}%)` : "-";
-  open(wa(T(`Hi ${AGENT.name}, I used the loan calculator.\nCar: ${o ? o.label : "Not selected"}\nCar price: ${o ? rm(o.price) : "-"}\nDown payment: ${dp}\nLoan amount: ${$("rLoan").textContent}\nInterest: ${$("cRateN").value}% for ${$("cYrsN").value} years\nEstimated monthly: RM ${$("cOut").textContent}\nCan you check my eligibility?`,
-            `Hai ${AGENT.name}, saya telah guna kalkulator pinjaman.\nKereta: ${o ? o.label : "Belum dipilih"}\nHarga kereta: ${o ? rm(o.price) : "-"}\nBayaran pendahuluan: ${dp}\nJumlah pinjaman: ${$("rLoan").textContent}\nFaedah: ${$("cRateN").value}% selama ${$("cYrsN").value} tahun\nAnggaran bulanan: RM ${$("cOut").textContent}\nBoleh semak kelayakan saya?`)), "_blank");
+  calc();
+  const o = model(), c = last, dp = c.price ? `${rm(c.dp)} (${+c.pct.toFixed(1)}%)` : "-";
+  open(wa(T(`Hi ${AGENT.name}, I used the loan calculator.\nCar: ${o ? o.label : "Not selected"}\nCar price: ${c.price ? rm(c.price) : "-"}\nDown payment: ${dp}\nLoan amount: ${rm2(c.loan)}\nInterest: ${c.r.toFixed(2)}% for ${c.y} years\nEstimated monthly: RM ${$("cOut").textContent}\nCan you check my eligibility?`,
+            `Hai ${AGENT.name}, saya telah guna kalkulator pinjaman.\nKereta: ${o ? o.label : "Belum dipilih"}\nHarga kereta: ${c.price ? rm(c.price) : "-"}\nBayaran pendahuluan: ${dp}\nJumlah pinjaman: ${rm2(c.loan)}\nFaedah: ${c.r.toFixed(2)}% selama ${c.y} tahun\nAnggaran bulanan: RM ${$("cOut").textContent}\nBoleh semak kelayakan saya?`)), "_blank");
 };
+/* start with the first model filled in so the result card is never empty */
+$("cModel").value = "0"; $("cPrice").value = OPTS[0].price;
 showUnit(); calc();
 
 /* ===== service & maintenance ===== */
@@ -222,7 +215,7 @@ const Reveal = (() => {
   if (still || !("IntersectionObserver" in window)) return null;
   const RULES = [
     ["main h2, main .kick, main .sub, .fine, .tabs, .svc-note", "up"],
-    [".card, .why > div, .steps > div, .calc, .svc-wrap, .qa, .promo-strip .wrap", "up"],
+    [".card, .why > div, .steps > div, .calc, .svc-wrap, .qa, .promo-card", "up"],
   ];
   const STAGGER = ".grid, .why, .steps";
   document.documentElement.classList.add("rv-on");
@@ -241,7 +234,7 @@ const Reveal = (() => {
   }));
   tag(document);
   const bar = Object.assign(document.createElement("div"), {className: "rv-progress"});
-  $("hdr").append(bar);
+  document.body.append(bar);
   let tick = false;
   const prog = () => { tick = false; const h = document.documentElement, max = h.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; };
   addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(prog); } }, {passive: true});

@@ -116,6 +116,31 @@ const MS = {
   "Check my eligibility on WhatsApp": "Semak kelayakan saya di WhatsApp",
   "Estimate only, not a financing offer.": "Anggaran sahaja, bukan tawaran pembiayaan.",
 
+  /* year-end promotion card */
+  "LIMITED TIME": "TERHAD",
+  "Year-End": "Promosi",
+  "Promotion": "Hujung Tahun",
+  "Ask for the latest discount & rebate on any OMODA | JAECOO model": "Tanya diskaun & rebat terkini untuk mana-mana model OMODA | JAECOO",
+
+  /* simple loan calculator */
+  "Car Price (RM)": "Harga Kereta (RM)",
+  "e.g. 108000": "cth. 108000",
+  "Down Payment": "Bayaran Pendahuluan",
+  "Loan Tenure (years)": "Tempoh Pinjaman (tahun)",
+  "Interest Rate (% per year)": "Kadar Faedah (% setahun)",
+  "Calculate": "Kira",
+  "Monthly Installment": "Ansuran Bulanan",
+  "Total Loan Amount": "Jumlah Pinjaman",
+  "Interest Rate": "Kadar Faedah",
+  "Loan Tenure": "Tempoh Pinjaman",
+  "Total Payment": "Jumlah Bayaran",
+  "Total Interest Paid": "Jumlah Faedah Dibayar",
+  "Principal": "Pokok",
+  "Interest": "Faedah",
+  "Principal vs Interest": "Pokok berbanding Faedah",
+  "Check my eligibility": "Semak kelayakan saya",
+  "Estimate only. Final rate subject to bank approval.": "Anggaran sahaja. Kadar akhir tertakluk kepada kelulusan bank.",
+
   /* service & maintenance */
   "AFTER-SALES": "SELEPAS JUALAN",
   "Service & Maintenance": "Servis & Penyelenggaraan",
@@ -189,6 +214,7 @@ const MS_PATTERNS = [
   [/^([\d,]+) km or (\d+) months?$/, "$1 km atau $2 bulan"],
   [/^([\d,]+) km or (\d+) months? \(free\)$/, "$1 km atau $2 bulan (percuma)"],
   [/^WhatsApp about (.+)$/, "WhatsApp tentang $1"],
+  [/^(\d+) years?$/, "$1 tahun"],
   [/^(.+) \(launch price\)(.*)$/, "$1 (harga pelancaran)$2"],     /* calculator and test drive lists */
 ];
 
