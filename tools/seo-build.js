@@ -42,7 +42,7 @@ const org = {
     "@type": "City", name: t, containedInPlace: { "@type": "State", name: state, containedInPlace: { "@type": "Country", name: "Malaysia" } },
   }))),
 };
-const site = { "@type": "WebSite", "@id": SITE + "#website", url: SITE, name: "OMODA JAECOO Seremban", inLanguage: ["en-MY", "ms-MY"], publisher: { "@id": SITE + "#org" } };
+const site = { "@type": "WebSite", "@id": SITE + "#website", url: SITE, name: "OMODA JAECOO Malaysia", inLanguage: ["en-MY", "ms-MY"], publisher: { "@id": SITE + "#org" } };
 const cars = MODELS.map(m => {
   const car = {
     "@type": "Car", name: full(m), brand: { "@type": "Brand", name: m.brand }, image: imageOf(m),

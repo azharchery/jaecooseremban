@@ -94,7 +94,7 @@ const FAQ = [
   ["Can I book a test drive?", "Yes. Tap \"Book a test drive\", choose your model and a time that suits you, and we confirm on WhatsApp."],
   ["What documents do I need for a car loan?", "IC and your latest 3 months' payslips. If you own a business: SSM and 3 months' bank statements."],
   ["Is the monthly instalment on this page final?", "No, it is an estimate. Your final rate and instalment depend on bank approval. WhatsApp us and we check the best rate for you."],
-  ["Do you help buyers outside Negeri Sembilan?", "Yes. We also help buyers in Selangor, Pahang and Melaka, and anywhere else in Malaysia. Prices, loan checks and bookings are handled on WhatsApp, and your purchase is completed with an authorised OMODA JAECOO dealership."],
+  ["Do you help buyers across Malaysia?", "Yes. We also help buyers in Selangor, Pahang and Melaka, and anywhere else in Malaysia. Prices, loan checks and bookings are handled on WhatsApp, and your purchase is completed with an authorised OMODA JAECOO dealership."],
   ["Can I buy if I live in Melaka, Pahang or Selangor?", "Yes. Send us your chosen model on WhatsApp and we arrange the price, loan application and test drive with an authorised OMODA JAECOO dealership. Prices on this page are for Peninsular Malaysia."],
   ["Can I trade in my current car?", "Yes. Send us your car model, year and mileage on WhatsApp for a trade-in quote."],
 ];

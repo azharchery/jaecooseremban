@@ -22,8 +22,8 @@ const MS = {
   "Check Current Promotion": "Semak Promosi Terkini",
   "Your next OMODA JAECOO,": "OMODA JAECOO anda yang seterusnya,",
   "sorted on WhatsApp.": "selesai di WhatsApp.",
-  "Latest prices, promotions, loan estimates and test drives for every model, from J5 to C9 PHEV. Serving buyers in Seremban and all of Negeri Sembilan.":
-    "Harga terkini, promosi, anggaran pinjaman dan pandu uji untuk setiap model, dari J5 hingga C9 PHEV. Melayani pembeli di Seremban dan seluruh Negeri Sembilan.",
+  "Latest prices, promotions, loan estimates and test drives for every model, from J5 to C9 PHEV. Serving buyers across Malaysia.":
+    "Harga terkini, promosi, anggaran pinjaman dan pandu uji untuk setiap model, dari J5 hingga C9 PHEV. Melayani pembeli di seluruh Malaysia.",
   "View Models & Prices": "Lihat Model & Harga",
   "WhatsApp Now": "WhatsApp Sekarang",
   "models": "model",
@@ -51,12 +51,9 @@ const MS = {
   "Book a test drive": "Tempah pandu uji",
   "Price List": "Senarai Harga",
   /* hero, intro, areas */
-  "YOUR NEXT OMODA JAECOO, SORTED ON WHATSAPP": "OMODA JAECOO ANDA YANG SETERUSNYA, SELESAI DI WHATSAPP",
-  "OMODA JAECOO Seremban & Negeri Sembilan": "OMODA JAECOO Seremban & Negeri Sembilan",
-  "– Prices, Promotions & Test Drive": "– Harga, Promosi & Pandu Uji",
-  "Buy your OMODA JAECOO in Seremban": "Beli OMODA JAECOO anda di Seremban",
-  "We help buyers in Seremban and across Negeri Sembilan choose and buy their next OMODA JAECOO. This page lists the latest on-the-road prices for every model – JAECOO J5, J5 EV, OMODA C7, C7 PHEV (coming soon), JAECOO J7 PHEV, J7, OMODA C9, C9 PHEV and JAECOO J8 – starting from RM 108,000. Ask us on WhatsApp for the current promotion, discount and rebate, work out your monthly instalment with the loan calculator, and let us send your car loan to the most suitable banks. You can also book a test drive at a time that suits you, with everything arranged on WhatsApp.":
-    "Kami membantu pembeli di Seremban dan seluruh Negeri Sembilan memilih dan membeli OMODA JAECOO mereka yang seterusnya. Laman ini menyenaraikan harga atas jalan terkini untuk setiap model – JAECOO J5, J5 EV, OMODA C7, C7 PHEV (akan datang), JAECOO J7 PHEV, J7, OMODA C9, C9 PHEV dan JAECOO J8 – bermula dari RM 108,000. Tanya kami di WhatsApp untuk promosi, diskaun dan rebat terkini, kira ansuran bulanan anda dengan kalkulator pinjaman, dan biar kami hantar pinjaman kereta anda ke bank yang paling sesuai. Anda juga boleh menempah pandu uji pada masa yang sesuai, dengan semuanya diuruskan melalui WhatsApp.",
+  "Buy your OMODA JAECOO in Malaysia": "Beli OMODA JAECOO anda di Malaysia",
+  "We help buyers across Malaysia choose and buy their next OMODA JAECOO. This page lists the latest on-the-road prices for every model – JAECOO J5, J5 EV, OMODA C7, C7 PHEV (coming soon), JAECOO J7 PHEV, J7, OMODA C9, C9 PHEV and JAECOO J8 – starting from RM 108,000. Ask us on WhatsApp for the current promotion, discount and rebate, work out your monthly instalment with the loan calculator, and let us send your car loan to the most suitable banks. You can also book a test drive at a time that suits you, with everything arranged on WhatsApp.":
+    "Kami membantu pembeli di seluruh Malaysia memilih dan membeli OMODA JAECOO mereka yang seterusnya. Laman ini menyenaraikan harga atas jalan terkini untuk setiap model – JAECOO J5, J5 EV, OMODA C7, C7 PHEV (akan datang), JAECOO J7 PHEV, J7, OMODA C9, C9 PHEV dan JAECOO J8 – bermula dari RM 108,000. Tanya kami di WhatsApp untuk promosi, diskaun dan rebat terkini, kira ansuran bulanan anda dengan kalkulator pinjaman, dan biar kami hantar pinjaman kereta anda ke bank yang paling sesuai. Anda juga boleh menempah pandu uji pada masa yang sesuai, dengan semuanya diuruskan melalui WhatsApp.",
   "AREAS WE SERVE": "KAWASAN KAMI",
   "Helping buyers across four states": "Membantu pembeli di empat negeri",
   "Prices, loan checks and test drive bookings are arranged on WhatsApp, and your purchase is completed with an authorised OMODA JAECOO dealership.":
@@ -188,7 +185,7 @@ const MS = {
   "IC and your latest 3 months' payslips. If you own a business: SSM and 3 months' bank statements.": "IC dan slip gaji 3 bulan terkini. Jika anda mempunyai perniagaan: SSM dan penyata bank 3 bulan.",
   "Is the monthly instalment on this page final?": "Adakah ansuran bulanan di laman ini muktamad?",
   "No, it is an estimate. Your final rate and instalment depend on bank approval. WhatsApp us and we check the best rate for you.": "Tidak, ia hanya anggaran. Kadar dan ansuran sebenar bergantung kepada kelulusan bank. WhatsApp kami dan kami semak kadar terbaik untuk anda.",
-  "Do you help buyers outside Negeri Sembilan?": "Adakah anda membantu pembeli di luar Negeri Sembilan?",
+  "Do you help buyers across Malaysia?": "Adakah anda membantu pembeli di seluruh Malaysia?",
   "Yes. We also help buyers in Selangor, Pahang and Melaka, and anywhere else in Malaysia. Prices, loan checks and bookings are handled on WhatsApp, and your purchase is completed with an authorised OMODA JAECOO dealership.":
     "Ya. Kami juga membantu pembeli di Selangor, Pahang dan Melaka, serta di mana-mana sahaja di Malaysia. Harga, semakan pinjaman dan tempahan diuruskan melalui WhatsApp, dan pembelian anda diselesaikan dengan pengedar sah OMODA JAECOO.",
   "Can I buy if I live in Melaka, Pahang or Selangor?": "Boleh saya membeli jika saya tinggal di Melaka, Pahang atau Selangor?",
@@ -226,7 +223,7 @@ const MS = {
   "Not sure yet": "Belum pasti",
 
   /* page title */
-  "OMODA JAECOO Seremban – Price, Promo & Test Drive (J5, C7, J7, C9, J8)": "OMODA JAECOO Seremban – Harga, Promosi & Pandu Uji (J5, C7, J7, C9, J8)",
+  "OMODA JAECOO Malaysia – Prices, Promotions & Test Drive": "OMODA JAECOO Malaysia – Harga, Promosi & Pandu Uji",
 };
 /* text built by the page code */
 const MS_PATTERNS = [
