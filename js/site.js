@@ -1,18 +1,37 @@
-/* ===== OMODA | JAECOO Seremban · page logic (no need to edit; settings are in data.js) ===== */
+/* ===== OMODA | JAECOO · page logic (no need to edit; settings are in data.js) ===== */
 const $ = id => document.getElementById(id);
 const rm = n => "RM " + Math.round(n).toLocaleString("en-MY");
 const rm2 = n => "RM " + n.toLocaleString("en-MY", {minimumFractionDigits:2, maximumFractionDigits:2});
 const wa = msg => `https://wa.me/${AGENT.phone}?text=${encodeURIComponent(msg)}`;
 const monthly = p => p * (1 - EST.down) * (1 + EST.rate / 100 * EST.years) / (EST.years * 12);
 const WA_SVG = '<svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm5.5-7.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-1.8-.9-3.2-2.4-3.9-3.4-.2-.3 0-.5.1-.6l.7-1c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>';
+const DL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
+const TAG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>';
 const full = m => `${m.brand} ${m.name}`;
 const priceTxt = p => p ? rm(p) : "Ask for price";
+let revealTag = null;                                           /* set by the scroll motion code at the end */
+const short = t => t.replace(/\s*\(.*\)\s*/, "").trim();        /* "Standard (launch price)" -> "Standard" for messages */
+
+/* WhatsApp messages follow the language chosen in the header (i18n.js sets <html lang>) */
+const T = (en, ms) => document.documentElement.lang === "ms" ? ms : en;
+/* a link whose WhatsApp text is built at the moment it is tapped */
+const waLink = (a, build) => {
+  a.href = wa(build());
+  a.target = "_blank"; a.rel = "noopener";
+  a.addEventListener("click", () => { a.href = wa(build()); });
+};
+const promoMsg = car => T(`Hi, what is the current promotion (discount/rebate) for the ${car}?`,
+                          `Hai, apakah promosi terkini (diskaun/rebat) untuk ${car}?`);
 
 /* WhatsApp icons and links */
 document.querySelectorAll(".wa-ic").forEach(e => e.innerHTML = WA_SVG);
 document.querySelectorAll(".phl").forEach(e => e.textContent = AGENT.phoneLabel);
-const hello = wa(`Hi ${AGENT.name}, I'm interested in an OMODA / JAECOO car. Can you share the latest price list and promotion?`);
-["heroWa", "ctWa", "floatWa"].forEach(id => $(id).href = hello);
+const hello = () => T(`Hi ${AGENT.name}, I'm interested in an OMODA / JAECOO car. Can you share the latest price list and promotion?`,
+                      `Hai ${AGENT.name}, saya berminat dengan kereta OMODA / JAECOO. Boleh kongsikan senarai harga dan promosi terkini?`);
+["heroWa", "ctWa", "floatWa"].forEach(id => waLink($(id), hello));
+waLink($("promoWa"), () => promoMsg("OMODA | JAECOO models"));
+waLink($("svcWa"), () => T(`Hi ${AGENT.name}, I'd like to make a service enquiry.\nCar model: \nMileage (km): \nPreferred date: `,
+                           `Hai ${AGENT.name}, saya ingin membuat pertanyaan servis.\nModel kereta: \nBacaan odometer (km): \nTarikh pilihan: `));
 $("ctTel").href = "tel:+" + AGENT.phone;
 $("yr").textContent = new Date().getFullYear();
 $("stModels").textContent = MODELS.length;
@@ -52,18 +71,27 @@ function render(fn){
       <div class="price"></div>
       <div class="mo"></div>
       <ul class="specs">${m.specs.map(s => `<li>${s}</li>`).join("")}</ul>
-      <div class="acts"><a class="wa-btn" target="_blank" rel="noopener" aria-label="WhatsApp about ${full(m)}">${WA_SVG}</a>
-      <button class="btn td" data-test-drive>Book a test drive</button></div>`;
+      <div class="acts">
+        <a class="btn promo full">${TAG_SVG}<span>Check Current Promotion</span></a>
+        <div class="acts-row"><a class="wa-btn" aria-label="WhatsApp about ${full(m)}">${WA_SVG}</a>
+        <button class="btn td" data-test-drive>Book a test drive</button></div>
+        ${m.brochure ? `<a class="bro" href="${m.brochure}" target="_blank" rel="noopener">${DL_SVG}<span>Download Brochure</span></a>` : ""}
+      </div>`;
     const img0 = m.colours ? "colours/" + m.colours[0][1] : m.img;
     el.querySelector(".pic").append(pic(img0, `${full(m)}${m.colours ? " in " + m.colours[0][0] : ""}`, full(m).toUpperCase()));
     let cur = 0, col = 0;
+    const car = () => [full(m), short(m.variants[cur][0]), m.colours ? m.colours[col][0] : ""].filter(Boolean).join(" ");
+    waLink(el.querySelector(".promo"), () => promoMsg(car()));
+    waLink(el.querySelector(".wa-btn"), () => {
+      const [t, p] = m.variants[cur], c = m.colours ? m.colours[col][0] : "";
+      return T(`Hi ${AGENT.name}, I'm interested in the ${full(m)} ${short(t)}${c ? ` in ${c}` : ""}${p ? ` (${rm(p)})` : ""}. Can you share more details and the latest promotion?`,
+               `Hai ${AGENT.name}, saya berminat dengan ${full(m)} ${short(t)}${c ? ` warna ${c}` : ""}${p ? ` (${rm(p)})` : ""}. Boleh kongsikan maklumat lanjut dan promosi terkini?`);
+    });
     const show = (v = cur) => {
       cur = v;
       const [t, p] = m.variants[v];
-      const c = m.colours ? ` in ${m.colours[col][0]}` : "";
       el.querySelector(".price").textContent = priceTxt(p);
       el.querySelector(".mo").innerHTML = p ? `Est. <b>${rm(monthly(p))}</b> / month*` : "&nbsp;";
-      el.querySelector(".wa-btn").href = wa(`Hi ${AGENT.name}, I'm interested in the ${full(m)} ${t}${c}${p ? ` (${rm(p)})` : ""}. Can you share more details and the latest promotion?`);
       el.querySelector(".td").dataset.car = `${full(m)} ${t}`;
     };
     el.querySelectorAll(".chip").forEach(c => c.onclick = () => {
@@ -77,40 +105,80 @@ function render(fn){
         el.querySelector(".cname").textContent = m.colours[col][0];
         const im = el.querySelector(".pic img");
         if (im) { im.src = "images/colours/" + m.colours[col][1]; im.alt = `${full(m)} in ${m.colours[col][0]}`; }
-        show();
       });
     }
     show(0);
     $("grid").append(el);
   });
+  if (revealTag) revealTag($("grid"));
 }
 render(() => true);
 
 /* ===== loan calculator ===== */
 const OPTS = MODELS.flatMap(m => m.variants.filter(v => v[1]).map(([t, p]) => ({label:`${full(m)} ${t}`, price:p})));
-OPTS.forEach((o, i) => $("cModel").add(new Option(`${o.label} (${rm(o.price)})`, i)));
-[["cAmt","cAmtN"],["cRate","cRateN"],["cYrs","cYrsN"]].forEach(([r, n]) => {
-  $(r).oninput = () => { $(n).value = $(r).value; calc(); };
-  $(n).oninput = () => { $(r).value = $(n).value; calc(); };
-});
-$("cModel").onchange = () => {
-  const o = OPTS[$("cModel").value];
-  if (o) $("cAmt").value = $("cAmtN").value = Math.round(o.price * (1 - EST.down) / 100) * 100;
-  calc();
+OPTS.forEach((o, i) => $("cModel").add(new Option(`${o.label} · ${rm(o.price)}`, i)));
+let dpUnit = "pct";                                     /* down payment typed as % or RM */
+const car = () => OPTS[$("cModel").value];
+const dpRM = () => {
+  const o = car(), v = Math.max(0, +$("cDp").value || 0);
+  return dpUnit === "pct" ? (o ? o.price * Math.min(v, 100) / 100 : 0) : (o ? Math.min(v, o.price) : v);
 };
+const dpPct = () => { const o = car(); return o ? dpRM() / o.price * 100 : 0; };
+const setLoan = v => { $("cAmt").value = $("cAmtN").value = Math.max(0, Math.round(v)); };
+const fromDp = () => { const o = car(); if (o) setLoan(o.price - dpRM()); calc(); };
+const showUnit = () => {
+  $("dpSeg").querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.u === dpUnit); b.setAttribute("aria-pressed", b.dataset.u === dpUnit); });
+  $("dpPre").hidden = dpUnit !== "rm"; $("dpSuf").hidden = dpUnit !== "pct";
+  $("cDp").max = dpUnit === "pct" ? 100 : 500000; $("cDp").step = dpUnit === "pct" ? 0.5 : 100;
+};
+$("dpSeg").querySelectorAll("button").forEach(b => b.onclick = () => {
+  if (b.dataset.u === dpUnit) return;
+  const o = car(), r = dpRM(), was = +$("cDp").value || 0;
+  dpUnit = b.dataset.u;
+  $("cDp").value = dpUnit === "rm" ? Math.round(o ? r : was) : (o ? +(r / o.price * 100).toFixed(1) : 10);
+  showUnit(); fromDp();
+});
+$("cDp").oninput = fromDp;
+[["cAmt","cAmtN"],["cRate","cRateN"],["cYrs","cYrsN"]].forEach(([r, n]) => {
+  $(r).oninput = () => { $(n).value = $(r).value; changed(r); };
+  $(n).oninput = () => { $(r).value = $(n).value; changed(r); };
+});
+/* typing the loan amount directly moves the down payment to match */
+function changed(which){
+  const o = car();
+  if (which === "cAmt" && o) {
+    const d = Math.max(0, o.price - (+$("cAmtN").value || 0));
+    $("cDp").value = dpUnit === "rm" ? Math.round(d) : +(d / o.price * 100).toFixed(1);
+  }
+  calc();
+}
+$("cModel").onchange = fromDp;
 function calc(){
-  const o = OPTS[$("cModel").value];
+  const o = car();
   const loan = +$("cAmtN").value || 0, r = +$("cRateN").value || 0, y = Math.min(9, Math.max(1, +$("cYrsN").value || 1));
   const int = loan * r / 100 * y, tot = loan + int;
   $("cOut").textContent = (tot / (y * 12)).toLocaleString("en-MY", {minimumFractionDigits:2, maximumFractionDigits:2});
   $("rCar").textContent = o ? o.label : "Not selected";
   $("rPrice").textContent = o ? rm(o.price) : "-";
+  $("rDp").textContent = o ? `${rm(dpRM())} (${+dpPct().toFixed(1)}%)` : "-";
   $("rLoan").textContent = rm2(loan);
   $("rInt").textContent = rm2(int);
   $("rTot").textContent = rm2(tot);
 }
-$("cWa").onclick = () => open(wa(`Hi ${AGENT.name}, I used the loan calculator.\nCar: ${$("rCar").textContent}\nLoan amount: ${$("rLoan").textContent}\nInterest: ${$("cRateN").value}% for ${$("cYrsN").value} years\nEstimated monthly: RM ${$("cOut").textContent}\nCan you check my eligibility?`), "_blank");
-calc();
+$("cWa").onclick = () => {
+  const o = car(), dp = o ? `${rm(dpRM())} (${+dpPct().toFixed(1)}%)` : "-";
+  open(wa(T(`Hi ${AGENT.name}, I used the loan calculator.\nCar: ${o ? o.label : "Not selected"}\nCar price: ${o ? rm(o.price) : "-"}\nDown payment: ${dp}\nLoan amount: ${$("rLoan").textContent}\nInterest: ${$("cRateN").value}% for ${$("cYrsN").value} years\nEstimated monthly: RM ${$("cOut").textContent}\nCan you check my eligibility?`,
+            `Hai ${AGENT.name}, saya telah guna kalkulator pinjaman.\nKereta: ${o ? o.label : "Belum dipilih"}\nHarga kereta: ${o ? rm(o.price) : "-"}\nBayaran pendahuluan: ${dp}\nJumlah pinjaman: ${$("rLoan").textContent}\nFaedah: ${$("cRateN").value}% selama ${$("cYrsN").value} tahun\nAnggaran bulanan: RM ${$("cOut").textContent}\nBoleh semak kelayakan saya?`)), "_blank");
+};
+showUnit(); calc();
+
+/* ===== service & maintenance ===== */
+MODELS.forEach(m => {
+  if (!m.service) return;
+  const [first, every, pdfs] = m.service;
+  $("svcRows").insertAdjacentHTML("beforeend", `<tr><th scope="row"><small>${m.brand}</small>${m.name}</th><td>${first}</td><td><b>${every}</b></td>
+    <td class="pdfs">${pdfs.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${DL_SVG}<span>${n === "Schedule" ? "PDF" : n}</span></a>`).join("")}</td></tr>`);
+});
 
 /* ===== FAQ ===== */
 FAQ.forEach(([q, a]) => $("faqList").insertAdjacentHTML("beforeend", `<details class="qa"><summary>${q}</summary><p>${a}</p></details>`));
@@ -128,9 +196,11 @@ const Form = {
 };
 $("fOk").onchange = () => $("fSend").disabled = !$("fOk").checked;
 $("fSend").onclick = () => {
-  const lines = [`Hi ${AGENT.name}, I'd like to book a test drive.`, `Name: ${$("fName").value.trim() || "-"}`, `Model: ${$("fCar").value}`];
-  if ($("fWhen").value.trim()) lines.push(`Preferred time: ${$("fWhen").value.trim()}`);
-  if ($("fMsg").value.trim()) lines.push(`Message: ${$("fMsg").value.trim()}`);
+  const sel = $("fCar").selectedOptions[0];
+  const lines = [T(`Hi ${AGENT.name}, I'd like to book a test drive.`, `Hai ${AGENT.name}, saya ingin menempah pandu uji.`),
+    `${T("Name", "Nama")}: ${$("fName").value.trim() || "-"}`, `Model: ${sel ? sel.textContent : $("fCar").value}`];
+  if ($("fWhen").value.trim()) lines.push(`${T("Preferred time", "Masa pilihan")}: ${$("fWhen").value.trim()}`);
+  if ($("fMsg").value.trim()) lines.push(`${T("Message", "Mesej")}: ${$("fMsg").value.trim()}`);
   open(wa(lines.join("\n")), "_blank");
   Form.close();
 };
@@ -145,3 +215,37 @@ document.addEventListener("click", e => {
 
 /* close mobile menu after tapping a link */
 document.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => $("menu").classList.remove("open")));
+
+/* ===== scroll motion: reveal on scroll + thin progress bar (nothing is hidden without JS) ===== */
+const Reveal = (() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !("IntersectionObserver" in window)) return null;
+  const RULES = [
+    ["main h2, main .kick, main .sub, .fine, .tabs, .svc-note", "up"],
+    [".card, .why > div, .steps > div, .calc, .svc-wrap, .qa, .promo-strip .wrap", "up"],
+  ];
+  const STAGGER = ".grid, .why, .steps";
+  document.documentElement.classList.add("rv-on");
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    e.target.classList.add("rv-in");
+    setTimeout(() => e.target.style.removeProperty("--rv-d"), 1400);
+  }), {threshold: 0.12, rootMargin: "0px 0px -6% 0px"});
+  const tag = scope => RULES.forEach(([sel, how]) => scope.querySelectorAll(sel).forEach(el => {
+    if (el.dataset.rv || el.closest("header, footer, .modal")) return;
+    el.dataset.rv = how;
+    const g = el.parentElement && el.parentElement.matches(STAGGER) ? [...el.parentElement.children].indexOf(el) : 0;
+    if (g) el.style.setProperty("--rv-d", Math.min(g, 5) * 80 + "ms");
+    io.observe(el);
+  }));
+  tag(document);
+  const bar = Object.assign(document.createElement("div"), {className: "rv-progress"});
+  $("hdr").append(bar);
+  let tick = false;
+  const prog = () => { tick = false; const h = document.documentElement, max = h.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; };
+  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(prog); } }, {passive: true});
+  prog();
+  return {tag};
+})();
+if (Reveal) revealTag = Reveal.tag;
