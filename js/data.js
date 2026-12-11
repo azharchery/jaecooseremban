@@ -1,5 +1,5 @@
 /* =====================================================================
-   OMODA | JAECOO SEREMBAN · SETTINGS AND CAR DATA  (edit here)
+   OMODA JAECOO SEREMBAN · SETTINGS AND CAR DATA  (edit here)
    Change your number, name or prices here. Nothing else needs touching.
    ===================================================================== */
 const AGENT = {
@@ -31,57 +31,61 @@ const EST = { down: 0.10, years: 9, rate: 3.0 };
              names as on the official price lists; never repeat the model name
    specs:    short key points shown on the card
    Prices: on-the-road without insurance, Peninsular Malaysia, as listed by
-   OMODA | JAECOO Malaysia (Dec 2026). Check the official price list PDFs
+   OMODA JAECOO Malaysia (Dec 2026). Check the official price list PDFs
    and update here whenever prices change.
    --------------------------------------------------------------------- */
 const MODELS = [
   {name:"J5", brand:"JAECOO", type:"SUV", img:"jaecoo-j5.png", tag:"Best value",
    docs:{price:"docs/jaecoo-j5-price-list.pdf", brochure:"docs/jaecoo-j5-brochure.pdf", service:"docs/jaecoo-j5-service-schedule.pdf"},
-   variants:[["1.5T 2WD", 108000]],
+   variants:[["FWD", 108000]],
    specs:["1.5L turbo, 147 PS", "B-segment SUV, locally assembled", "18\" alloy wheels"]},
 
   {name:"J5 EV", brand:"JAECOO", type:"EV", img:"jaecoo-j5-ev.png", tag:"Electric",
    docs:{price:"docs/jaecoo-j5-ev-price-list.pdf", brochure:"docs/jaecoo-j5-ev-brochure.pdf", service:"docs/jaecoo-j5-ev-service-schedule.pdf"},
-   variants:[["FWD", 118800]],
+   variants:[["", 118800]],
    specs:["100% electric, 211 PS", "Up to 461 km range (NEDC)", "Colours: Alpine Green, Fjord Grey, Carbon Crystal Black"],
    colours:[["Fjord Grey", "jaecoo-j5-ev-fjord-grey.png", "#9b9792"], ["Alpine Green", "jaecoo-j5-ev-alpine-green.png", "#3f7d78"], ["Carbon Crystal Black", "jaecoo-j5-ev-carbon-crystal-black.png", "#1d1e21"]]},
+
+  {name:"C7", brand:"OMODA", type:"SUV", img:"omoda-c7.png", tag:"New",
+   docs:{price:"docs/omoda-c7-price-list.pdf", brochure:"docs/omoda-c7-brochure.pdf", service:"docs/omoda-c7-service-schedule.pdf"},
+   variants:[["", 140000, {price:129000, until:"2026-12-31",
+              note:["Launch price for the first 1,000 deliveries by 31 Dec 2026", "Terms and conditions apply"]}]],
+   specs:["1.6L turbo, 136.5 kW, 275 Nm", "Front-wheel drive, locally assembled (CKD)"],
+   colours:[["Khaki White", "omoda-c7-khaki-white.png", "#ecebe6"], ["Carbon Crystal Black", "omoda-c7-carbon-crystal-black.png", "#1d1e21"], ["Moonlight Silver", "omoda-c7-moonlight-silver.png", "#a8b3bd"]]},
+
+  {name:"C7 PHEV", brand:"OMODA", type:"PHEV", img:"omoda-c7.png", tag:"Coming Soon", soon:true,
+   variants:[["", 0]],
+   specs:["Plug-in hybrid SUV"]},
+
+  {name:"J7 PHEV", brand:"JAECOO", type:"PHEV", img:"jaecoo-j7-phev.png", tag:"Plug-in hybrid",
+   docs:{price:"docs/jaecoo-j7-phev-price-list.pdf", brochure:"docs/jaecoo-j7-phev-brochure.pdf", service:"docs/jaecoo-j7-phev-service-schedule.pdf"},
+   variants:[["", 158800]],
+   specs:["Plug-in hybrid SUV", "Drive on electric for daily trips", "Petrol engine for long journeys"]},
 
   {name:"J7", brand:"JAECOO", type:"SUV", img:"jaecoo-j7.png",
    docs:{price:"docs/jaecoo-j7-awd-price-list.pdf", brochure:"docs/jaecoo-j7-brochure.pdf", service:"docs/jaecoo-j7-awd-service-schedule.pdf"},
    variants:[["AWD", 148800]],
    specs:["14.8\" infotainment, Apple CarPlay & Android Auto", "Ventilated seats", "19\" alloy wheels"]},
 
-  {name:"J7 PHEV", brand:"JAECOO", type:"PHEV", img:"jaecoo-j7-phev.png", tag:"Plug-in hybrid",
-   docs:{price:"docs/jaecoo-j7-phev-price-list.pdf", brochure:"docs/jaecoo-j7-phev-brochure.pdf", service:"docs/jaecoo-j7-phev-service-schedule.pdf"},
-   variants:[["SHS-P FWD", 158800]],
-   specs:["Plug-in hybrid SUV", "Drive on electric for daily trips", "Petrol engine for long journeys"]},
-
-  {name:"J8", brand:"JAECOO", type:"SUV", img:"jaecoo-j8.png", tag:"Flagship",
-   docs:{price:{"2WD":"docs/jaecoo-j8-2wd-price-list.pdf", "AWD":"docs/jaecoo-j8-awd-price-list.pdf"}, brochure:"docs/jaecoo-j8-brochure.pdf",
-        service:{"2WD":"docs/jaecoo-j8-2wd-service-schedule.pdf", "AWD":"docs/jaecoo-j8-awd-service-schedule.pdf"}},
-   variants:[["2WD", 178800], ["AWD", 198800]],
-   specs:["Intelligent AWD with torque vectoring (AWD)", "CDC adaptive suspension", "20\" alloy wheels · dual 12.3\" displays"],
-   colours:[["Olive Grey", "jaecoo-j8-olive-grey.png", "#456a6b"], ["Carbon Crystal Black", "jaecoo-j8-carbon-crystal-black.png", "#1d1e21"], ["Khaki White", "jaecoo-j8-khaki-white.png", "#ecebe6"]]},
-
-  {name:"C7", brand:"OMODA", type:"SUV", img:"omoda-c7.png", tag:"New",
-   docs:{price:"docs/omoda-c7-price-list.pdf", brochure:"docs/omoda-c7-brochure.pdf", service:"docs/omoda-c7-service-schedule.pdf"},
-   variants:[["1.6T FWD", 140000, {price:129000, until:"2026-12-31",
-              note:["Launch price for the first 1,000 deliveries by 31 Dec 2026", "Terms and conditions apply"]}]],
-   specs:["1.6L turbo, 136.5 kW, 275 Nm", "Front-wheel drive, locally assembled (CKD)"],
-   colours:[["Khaki White", "omoda-c7-khaki-white.png", "#ecebe6"], ["Carbon Crystal Black", "omoda-c7-carbon-crystal-black.png", "#1d1e21"], ["Moonlight Silver", "omoda-c7-moonlight-silver.png", "#a8b3bd"]]},
-
   {name:"C9", brand:"OMODA", type:"SUV", img:"omoda-c9.png",
-   docs:{price:{"2WD":"docs/omoda-c9-2wd-price-list.pdf", "AWD":"docs/omoda-c9-awd-price-list.pdf"}, brochure:"docs/omoda-c9-brochure.pdf",
-        service:{"2WD":"docs/omoda-c9-2wd-service-schedule.pdf", "AWD":"docs/omoda-c9-awd-service-schedule.pdf"}},
-   variants:[["2WD", 168800], ["AWD", 188800]],
+   docs:{price:{"FWD":"docs/omoda-c9-2wd-price-list.pdf", "AWD":"docs/omoda-c9-awd-price-list.pdf"}, brochure:"docs/omoda-c9-brochure.pdf",
+        service:{"FWD":"docs/omoda-c9-2wd-service-schedule.pdf", "AWD":"docs/omoda-c9-awd-service-schedule.pdf"}},
+   variants:[["FWD", 168800], ["AWD", 188800]],
    specs:["Premium flagship SUV", "2.0L turbo, 257 hp, 400 Nm", "Matte colours are an extra RM 3,000"],
    colours:[["Matte Grey", "omoda-c9-matte-grey.png", "#77797c"], ["Carbon Crystal Black", "omoda-c9-carbon-crystal-black.png", "#1d1e21"], ["Khaki White", "omoda-c9-khaki-white.png", "#ecebe6"]]},
 
   {name:"C9 PHEV", brand:"OMODA", type:"PHEV", img:"omoda-c9-phev.png", tag:"Plug-in hybrid",
    docs:{price:"docs/omoda-c9-phev-price-list.pdf", brochure:"docs/omoda-c9-phev-brochure.pdf", service:"docs/omoda-c9-phev-service-schedule.pdf"},
-   variants:[["SHS-P AWD", 208800]],
+   variants:[["", 208800]],
    specs:["395 kW / 650 Nm system output", "Up to 169 km electric range (NEDC)", "0–100 km/h in 4.9s"],
    colours:[["Matte Grey", "omoda-c9-phev-matte-grey.png", "#77797c"], ["Carbon Crystal Black", "omoda-c9-phev-carbon-crystal-black.png", "#1d1e21"], ["Khaki White", "omoda-c9-phev-khaki-white.png", "#ecebe6"]]},
+
+  {name:"J8", brand:"JAECOO", type:"SUV", img:"jaecoo-j8.png", tag:"Flagship",
+   docs:{price:{"FWD":"docs/jaecoo-j8-2wd-price-list.pdf", "AWD":"docs/jaecoo-j8-awd-price-list.pdf"}, brochure:"docs/jaecoo-j8-brochure.pdf",
+        service:{"FWD":"docs/jaecoo-j8-2wd-service-schedule.pdf", "AWD":"docs/jaecoo-j8-awd-service-schedule.pdf"}},
+   variants:[["FWD", 178800], ["AWD", 198800]],
+   specs:["Intelligent AWD with torque vectoring (AWD)", "CDC adaptive suspension", "20\" alloy wheels · dual 12.3\" displays"],
+   colours:[["Olive Grey", "jaecoo-j8-olive-grey.png", "#456a6b"], ["Carbon Crystal Black", "jaecoo-j8-carbon-crystal-black.png", "#1d1e21"], ["Khaki White", "jaecoo-j8-khaki-white.png", "#ecebe6"]]},
 ];
 
 /* Frequently asked questions: [question, answer] */

@@ -1,4 +1,4 @@
-/* ===== OMODA | JAECOO · page logic (no need to edit; settings are in data.js) ===== */
+/* ===== OMODA JAECOO · page logic (no need to edit; settings are in data.js) ===== */
 const $ = id => document.getElementById(id);
 const rm = n => "RM " + Math.round(n).toLocaleString("en-MY");
 const rm2 = n => "RM " + n.toLocaleString("en-MY", {minimumFractionDigits:2, maximumFractionDigits:2});
@@ -8,9 +8,10 @@ const WA_SVG = '<svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12c0 2.1.6
 const DL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
 const TAG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>';
 const full = m => `${m.brand} ${m.name}`;
+/* "JAECOO J5 FWD", or just "JAECOO J5 EV" when the model has one version (variant name "") */
+const carName = (m, t = "") => [full(m), t].filter(Boolean).join(" ");
 const priceTxt = p => p ? rm(p) : "Ask for price";
 let revealTag = null;                                           /* set by the scroll motion code at the end */
-const short = t => t.replace(/\s*\(.*\)\s*/, "").trim();        /* "1.6T FWD (launch price)" -> "1.6T FWD" for messages */
 
 /* launch prices: while running, the variant uses the launch price and remembers the normal one */
 const launchOn = l => !!l && Date.now() <= new Date(l.until + "T23:59:59+08:00").getTime();
@@ -37,13 +38,13 @@ const promoMsg = car => T(`Hi, what is the current promotion (discount/rebate) f
 /* WhatsApp icons and links */
 document.querySelectorAll(".wa-ic").forEach(e => e.innerHTML = WA_SVG);
 document.querySelectorAll(".phl").forEach(e => e.textContent = AGENT.phoneLabel);
-const hello = () => T(`Hi ${AGENT.name}, I'm interested in an OMODA / JAECOO car. Can you share the latest price list and promotion?`,
-                      `Hai ${AGENT.name}, saya berminat dengan kereta OMODA / JAECOO. Boleh kongsikan senarai harga dan promosi terkini?`);
+const hello = () => T(`Hi ${AGENT.name}, I'm interested in an OMODA JAECOO car. Can you share the latest price list and promotion?`,
+                      `Hai ${AGENT.name}, saya berminat dengan kereta OMODA JAECOO. Boleh kongsikan senarai harga dan promosi terkini?`);
 ["heroWa", "ctWa", "floatWa"].forEach(id => waLink($(id), hello));
-waLink($("promoWa"), () => promoMsg("OMODA | JAECOO models"));
+waLink($("promoWa"), () => promoMsg("OMODA JAECOO models"));
 $("ctTel").href = "tel:+" + AGENT.phone;
 $("yr").textContent = new Date().getFullYear();
-$("stModels").textContent = MODELS.length;
+$("stModels").textContent = MODELS.filter(m => !m.soon).length;   /* models on sale now */
 
 /* hero picture (images/hero.jpg) if it exists */
 const hb = new Image();
@@ -73,15 +74,31 @@ FILTERS.forEach(([label, fn], i) => {
   $("tabs").append(b);
 });
 
+/* "Coming Soon" card: no price, documents, colours or test drive; one Register Interest button */
+function soonCard(m){
+  const el = document.createElement("article"); el.className = "card soon";
+  el.innerHTML = `${m.tag ? `<span class="badge">${m.tag}</span>` : ""}
+    <div class="pic"></div>
+    <p class="brand">${m.brand}</p><h3>${m.name}</h3>
+    <div class="price tba">Price to be announced</div>
+    <ul class="specs">${m.specs.map(s => `<li>${s}</li>`).join("")}</ul>
+    <div class="acts"><a class="btn wa full reg"><span class="wa-ic">${WA_SVG}</span><span>Register Interest</span></a></div>`;
+  el.querySelector(".pic").append(pic(m.img, full(m), full(m).toUpperCase()));
+  waLink(el.querySelector(".reg"), () => T(`Hi, I'm interested in the ${full(m)}. Please update me when it launches.`,
+                                           `Hai, saya berminat dengan ${full(m)}. Sila maklumkan kepada saya apabila ia dilancarkan.`));
+  return el;
+}
+
 function render(fn){
   $("grid").innerHTML = "";
   MODELS.filter(fn).forEach(m => {
+    if (m.soon) { $("grid").append(soonCard(m)); return; }
     const el = document.createElement("article"); el.className = "card";
     el.innerHTML = `${m.tag ? `<span class="badge">${m.tag}</span>` : ""}
       <div class="pic"></div>
       ${m.colours ? `<div class="sw" role="radiogroup" aria-label="Colour">${m.colours.map(([n, , hex], i) => `<button class="dot${i ? "" : " on"}" style="--c:${hex}" data-i="${i}" role="radio" aria-checked="${!i}" aria-label="${n}" title="${n}"></button>`).join("")}<span class="cname">${m.colours[0][0]}</span></div>` : ""}
       <p class="brand">${m.brand}</p><h3>${m.name}</h3>
-      <div class="chips">${m.variants.map((v, i) => `<button class="chip${i ? "" : " on"}" data-i="${i}">${v[0]}</button>`).join("")}</div>
+      ${m.variants.some(v => v[0]) ? `<div class="chips">${m.variants.map((v, i) => `<button class="chip${i ? "" : " on"}" data-i="${i}">${v[0]}</button>`).join("")}</div>` : ""}
       <div class="price"></div>
       <div class="mo"></div>
       <div class="docs"></div>
@@ -94,12 +111,12 @@ function render(fn){
     const img0 = m.colours ? "colours/" + m.colours[0][1] : m.img;
     el.querySelector(".pic").append(pic(img0, `${full(m)}${m.colours ? " in " + m.colours[0][0] : ""}`, full(m).toUpperCase()));
     let cur = 0, col = 0;
-    const car = () => [full(m), short(m.variants[cur][0]), m.colours ? m.colours[col][0] : ""].filter(Boolean).join(" ");
+    const car = () => [carName(m, m.variants[cur][0]), m.colours ? m.colours[col][0] : ""].filter(Boolean).join(" ");
     waLink(el.querySelector(".promo"), () => promoMsg(car()));
     waLink(el.querySelector(".wa-btn"), () => {
       const [t, p] = m.variants[cur], c = m.colours ? m.colours[col][0] : "";
-      return T(`Hi ${AGENT.name}, I'm interested in the ${full(m)} ${short(t)}${c ? ` in ${c}` : ""}${p ? ` (${rm(p)})` : ""}. Can you share more details and the latest promotion?`,
-               `Hai ${AGENT.name}, saya berminat dengan ${full(m)} ${short(t)}${c ? ` warna ${c}` : ""}${p ? ` (${rm(p)})` : ""}. Boleh kongsikan maklumat lanjut dan promosi terkini?`);
+      return T(`Hi ${AGENT.name}, I'm interested in the ${carName(m, t)}${c ? ` in ${c}` : ""}${p ? ` (${rm(p)})` : ""}. Can you share more details and the latest promotion?`,
+               `Hai ${AGENT.name}, saya berminat dengan ${carName(m, t)}${c ? ` warna ${c}` : ""}${p ? ` (${rm(p)})` : ""}. Boleh kongsikan maklumat lanjut dan promosi terkini?`);
     });
     const show = (v = cur) => {
       cur = v;
@@ -109,7 +126,7 @@ function render(fn){
         ? `<s class="was">${rm(ln.was)}</s><span class="now">${rm(p)}</span><span class="lp">Launch Price – until ${dayTxt(ln.until)}</span>`
         : priceTxt(p);
       el.querySelector(".mo").innerHTML = p ? `Est. <b>${rm(monthly(p))}</b> / month*` : "&nbsp;";
-      el.querySelector(".td").dataset.car = `${full(m)} ${t}`;
+      el.querySelector(".td").dataset.car = carName(m, t);
       el.querySelector(".docs").innerHTML = DOCS.map(([k, ic, label]) => {
         const f = docFor(m, k, t);
         return f ? `<a class="doc" href="${f}" target="_blank" rel="noopener"><span aria-hidden="true">${ic}</span>${label}</a>` : "";
@@ -136,7 +153,7 @@ function render(fn){
 render(() => true);
 
 /* ===== loan calculator (flat rate, like a normal car loan app) ===== */
-const OPTS = MODELS.flatMap(m => m.variants.filter(v => v[1]).map(([t, p, ln]) => ({label:`${full(m)} ${t}${ln ? " (launch price)" : ""}`, price:p})));
+const OPTS = MODELS.flatMap(m => m.variants.filter(v => v[1]).map(([t, p, ln]) => ({label:`${carName(m, t)}${ln ? " (launch price)" : ""}`, price:p})));
 OPTS.forEach((o, i) => $("cModel").add(new Option(`${o.label} · ${rm(o.price)}`, i)));
 let dpUnit = "pct";                                     /* down payment typed as % or RM */
 const num = id => Math.max(0, parseFloat($(id).value) || 0);
@@ -190,7 +207,7 @@ showUnit(); calc();
 FAQ.forEach(([q, a]) => $("faqList").insertAdjacentHTML("beforeend", `<details class="qa"><summary>${q}</summary><p>${a}</p></details>`));
 
 /* ===== test drive form ===== */
-MODELS.forEach(m => m.variants.forEach(([t]) => $("fCar").add(new Option(`${full(m)} ${t}`))));
+MODELS.filter(m => !m.soon).forEach(m => m.variants.forEach(([t]) => $("fCar").add(new Option(carName(m, t)))));
 $("fCar").add(new Option("Not sure yet"));
 const Form = {
   open(car){

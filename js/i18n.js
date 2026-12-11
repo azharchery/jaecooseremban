@@ -3,7 +3,8 @@
    Same approach as protonn9: the page is written in English. When BM is
    chosen, every text on the page (including text added later by the
    cards, calculator, service table, FAQ and form) is swapped using the
-   list below. Choosing EN puts the original back.
+   list below. Choosing EN puts the original back. The page always opens
+   in English; the choice is not remembered between visits.
    To change a translation, edit the right-hand side of MS.
    Model names, colour names and prices are not translated.
    ===================================================================== */
@@ -16,10 +17,10 @@ const MS = {
   "Contact": "Hubungi",
   "Book Test Drive": "Tempah Pandu Uji",
   "Menu": "Menu",
-  "OMODA | JAECOO, back to top": "OMODA | JAECOO, kembali ke atas",
+  "OMODA JAECOO, back to top": "OMODA JAECOO, kembali ke atas",
   "Year-end promotions available – ask for the latest discount & rebate": "Promosi hujung tahun kini tersedia – tanya diskaun & rebat terkini",
   "Check Current Promotion": "Semak Promosi Terkini",
-  "Your next OMODA or JAECOO,": "OMODA atau JAECOO anda yang seterusnya,",
+  "Your next OMODA JAECOO,": "OMODA JAECOO anda yang seterusnya,",
   "sorted on WhatsApp.": "selesai di WhatsApp.",
   "Latest prices, promotions, loan estimates and test drives for every model, from J5 to C9 PHEV. Serving buyers in Seremban and all of Negeri Sembilan.":
     "Harga terkini, promosi, anggaran pinjaman dan pandu uji untuk setiap model, dari J5 hingga C9 PHEV. Melayani pembeli di Seremban dan seluruh Negeri Sembilan.",
@@ -49,6 +50,9 @@ const MS = {
   "/ month*": "/ bulan*",
   "Book a test drive": "Tempah pandu uji",
   "Price List": "Senarai Harga",
+  "Coming Soon": "Akan Datang",
+  "Price to be announced": "Harga akan diumumkan",
+  "Register Interest": "Daftar Minat",
   "Launch Price – until 31 Dec 2026": "Harga Pelancaran – sehingga 31 Dis 2026",
   "1.6L turbo, 136.5 kW, 275 Nm": "1.6L turbo, 136.5 kW, 275 Nm",
   "Front-wheel drive, locally assembled (CKD)": "Pacuan roda hadapan, dipasang tempatan (CKD)",
@@ -122,7 +126,7 @@ const MS = {
   "LIMITED TIME": "TERHAD",
   "Year-End": "Promosi",
   "Promotion": "Hujung Tahun",
-  "Ask for the latest discount & rebate on any OMODA | JAECOO model": "Tanya diskaun & rebat terkini untuk mana-mana model OMODA | JAECOO",
+  "Ask for the latest discount & rebate on any OMODA JAECOO model": "Tanya diskaun & rebat terkini untuk mana-mana model OMODA JAECOO",
 
   /* simple loan calculator */
   "Car Price (RM)": "Harga Kereta (RM)",
@@ -152,7 +156,7 @@ const MS = {
   "We submit to the most suitable banks for the best rate. Usually 1 working day.": "Kami hantar ke bank yang paling sesuai untuk kadar terbaik. Biasanya 1 hari bekerja.",
   "Pay the amount you are comfortable with. A higher down payment lowers your monthly instalment.": "Bayar jumlah yang anda selesa. Bayaran pendahuluan lebih tinggi mengurangkan ansuran bulanan.",
   "Collect your car": "Ambil kereta anda",
-  "Collect your new OMODA or JAECOO and drive home.": "Ambil OMODA atau JAECOO baharu anda dan pandu pulang.",
+  "Collect your new OMODA JAECOO and drive home.": "Ambil OMODA JAECOO baharu anda dan pandu pulang.",
 
   /* FAQ */
   "Common questions": "Soalan lazim",
@@ -173,15 +177,15 @@ const MS = {
   "Ready for a price or a test drive?": "Sedia untuk harga atau pandu uji?",
   "WhatsApp or call, and get the latest price list, promotion and loan estimate for your chosen model.": "WhatsApp atau hubungi, dan dapatkan senarai harga, promosi dan anggaran pinjaman terkini untuk model pilihan anda.",
   "Call": "Hubungi",
-  "OMODA | JAECOO – Independent Automotive Sales Assistance": "OMODA | JAECOO – Bantuan Jualan Automotif Bebas",
-  "Operating as an independent automotive sales intermediary, providing vehicle information, purchase assistance and customer referrals to authorised OMODA and JAECOO dealerships. All vehicle bookings, payments, financing arrangements and purchases are handled directly by the respective authorised dealerships.":
-    "Beroperasi sebagai perantara jualan automotif bebas, menyediakan maklumat kenderaan, bantuan pembelian dan rujukan pelanggan kepada pengedar sah OMODA dan JAECOO. Semua tempahan kenderaan, bayaran, urusan pembiayaan dan pembelian dikendalikan terus oleh pengedar sah masing-masing.",
+  "OMODA JAECOO – Independent Automotive Sales Assistance": "OMODA JAECOO – Bantuan Jualan Automotif Bebas",
+  "Operating as an independent automotive sales intermediary, providing vehicle information, purchase assistance and customer referrals to authorised OMODA JAECOO dealerships. All vehicle bookings, payments, financing arrangements and purchases are handled directly by the respective authorised dealerships.":
+    "Beroperasi sebagai perantara jualan automotif bebas, menyediakan maklumat kenderaan, bantuan pembelian dan rujukan pelanggan kepada pengedar sah OMODA JAECOO. Semua tempahan kenderaan, bayaran, urusan pembiayaan dan pembelian dikendalikan terus oleh pengedar sah masing-masing.",
   "Serving customers across Malaysia, particularly in Negeri Sembilan (Seremban, Port Dickson, Rembau, Kuala Pilah, Tampin, Jelebu, Jempol, Nilai, Senawang, Bandar Sri Sendayan, Seremban 2, Mantin, Labu, Bandar Enstek, Lukut, Rantau, Pedas, Bahau, Kuala Klawang, Gemencheh and Gemas), Selangor (Sepang, Hulu Langat, Kajang, Semenyih, Beranang, Bangi, Dengkil, Salak Tinggi and Cyberjaya), Pahang (Bentong, Bera, Karak, Telemong, Pelangai, Triang and Bandar Bera), and Melaka (Alor Gajah, Jasin, Masjid Tanah, Pulau Sebang, Simpang Ampat, Durian Tunggal, Selandar and Merlimau).":
     "Melayani pelanggan di seluruh Malaysia, terutamanya di Negeri Sembilan (Seremban, Port Dickson, Rembau, Kuala Pilah, Tampin, Jelebu, Jempol, Nilai, Senawang, Bandar Sri Sendayan, Seremban 2, Mantin, Labu, Bandar Enstek, Lukut, Rantau, Pedas, Bahau, Kuala Klawang, Gemencheh dan Gemas), Selangor (Sepang, Hulu Langat, Kajang, Semenyih, Beranang, Bangi, Dengkil, Salak Tinggi dan Cyberjaya), Pahang (Bentong, Bera, Karak, Telemong, Pelangai, Triang dan Bandar Bera), serta Melaka (Alor Gajah, Jasin, Masjid Tanah, Pulau Sebang, Simpang Ampat, Durian Tunggal, Selandar dan Merlimau).",
-  "This is an independently operated website and not the official OMODA | JAECOO Malaysia website. All vehicle prices, specifications, promotions and availability are for reference purposes only, subject to confirmation and may change without prior notice.":
-    "Ini ialah laman web yang dikendalikan secara bebas dan bukan laman web rasmi OMODA | JAECOO Malaysia. Semua harga kenderaan, spesifikasi, promosi dan ketersediaan adalah untuk rujukan sahaja, tertakluk kepada pengesahan dan boleh berubah tanpa notis awal.",
-  "OMODA and JAECOO trademarks, vehicle images and brand materials belong to their respective owners and are used for informational and product reference purposes only.":
-    "Tanda dagangan OMODA dan JAECOO, gambar kenderaan dan bahan jenama adalah milik pemilik masing-masing dan digunakan untuk tujuan maklumat dan rujukan produk sahaja.",
+  "This is an independently operated website and not the official OMODA JAECOO Malaysia website. All vehicle prices, specifications, promotions and availability are for reference purposes only, subject to confirmation and may change without prior notice.":
+    "Ini ialah laman web yang dikendalikan secara bebas dan bukan laman web rasmi OMODA JAECOO Malaysia. Semua harga kenderaan, spesifikasi, promosi dan ketersediaan adalah untuk rujukan sahaja, tertakluk kepada pengesahan dan boleh berubah tanpa notis awal.",
+  "OMODA JAECOO trademarks, vehicle images and brand materials belong to their respective owners and are used for informational and product reference purposes only.":
+    "Tanda dagangan OMODA JAECOO, gambar kenderaan dan bahan jenama adalah milik pemilik masing-masing dan digunakan untuk tujuan maklumat dan rujukan produk sahaja.",
   "jaecooseremban.com.my. All rights reserved.": "jaecooseremban.com.my. Hak cipta terpelihara.",
 
   /* test drive form */
@@ -197,7 +201,7 @@ const MS = {
   "Not sure yet": "Belum pasti",
 
   /* page title */
-  "OMODA | JAECOO Seremban | Prices, Promos & Test Drive": "OMODA | JAECOO Seremban | Harga, Promosi & Pandu Uji",
+  "OMODA JAECOO Seremban – Prices, Promos & Test Drive": "OMODA JAECOO Seremban – Harga, Promosi & Pandu Uji",
 };
 /* text built by the page code */
 const MS_PATTERNS = [
@@ -210,7 +214,6 @@ const MS_PATTERNS = [
 (() => {
   const ATTRS = ["placeholder", "aria-label", "title"];
   const root = document.documentElement;
-  const KEY = "oj-lang";
   let lang = "en";
 
   const toMs = s => {
@@ -276,14 +279,13 @@ const MS_PATTERNS = [
   const set = l => {
     lang = l === "ms" ? "ms" : "en";
     root.lang = lang;                    // site.js reads this to write WhatsApp messages in the same language
-    try { localStorage.setItem(KEY, lang); } catch (e) {}
     bar.querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.l === lang); b.setAttribute("aria-pressed", b.dataset.l === lang); });
     apply();
   };
   bar.querySelectorAll("button").forEach(b => b.onclick = () => set(b.dataset.l));
 
   document.__enTitle = document.title;
-  let start = new URLSearchParams(location.search).get("lang");
-  if (!start) { try { start = localStorage.getItem(KEY); } catch (e) {} }
-  set(start || "en");                    // English is the main language
+  /* the site always opens in English; BM only after tapping BM on this visit (nothing is remembered) */
+  try { localStorage.removeItem("oj-lang"); } catch (e) {}   // clear the choice older versions saved
+  set("en");
 })();

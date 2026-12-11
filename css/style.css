@@ -1,4 +1,4 @@
-/* ===== OMODA | JAECOO Seremban · styles =====
+/* ===== OMODA JAECOO Seremban · styles =====
    Main colours (change here):  */
 :root{
   --bg:#04060b;       /* page background (same as protonn9 "digital") */
@@ -370,3 +370,9 @@ h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}
   .card{padding:18px}
   .docs{flex-wrap:wrap}
 }
+
+/* "Coming Soon" card */
+.card.soon .price.tba{font-size:1.25rem;color:var(--light);margin-top:10px}
+.card.soon .btn.reg{height:48px}
+.card.soon .btn.reg .wa-ic svg{width:20px;height:20px;fill:currentColor}
+.card.soon .pic img{filter:grayscale(.35) drop-shadow(0 18px 22px rgba(0,194,255,.22));opacity:.85}
