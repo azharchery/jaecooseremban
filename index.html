@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMODA | JAECOO Seremban | Prices, Promos & Test Drive</title>
+<meta name="description" content="OMODA and JAECOO cars in Seremban and Negeri Sembilan: J5, J5 EV, J7, J7 PHEV, J8, C7, C9 and C9 PHEV prices, monthly instalments and test drives via WhatsApp.">
+<link rel="canonical" href="https://jaecooseremban.com.my/">
+<meta property="og:title" content="OMODA | JAECOO Seremban">
+<meta property="og:description" content="Prices, monthly instalments and test drives for every OMODA and JAECOO model. WhatsApp 013-222 0399.">
+<meta property="og:url" content="https://jaecooseremban.com.my/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jaecooseremban.com.my/images/hero.jpg">
+<meta name="theme-color" content="#0b0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <nav class="nav wrap">
+    <a href="#top" class="logo"><b>OMODA <span>|</span> JAECOO</b><small>SEREMBAN · SALES ADVISOR</small></a>
+    <ul class="menu" id="menu">
+      <li><a href="#models">Models</a></li>
+      <li><a href="#calc">Loan Calculator</a></li>
+      <li><a href="#process">How to Buy</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn sm" href="#" data-test-drive>Book Test Drive</a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="wrap hero-in">
+    <p class="kick">OMODA | JAECOO · SEREMBAN</p>
+    <h1>Your next OMODA or JAECOO,<br><span>sorted on WhatsApp.</span></h1>
+    <p class="lead">Latest prices, promotions, loan estimates and test drives for every model, from J5 to C9 PHEV. Serving buyers in Seremban and all of Negeri Sembilan.</p>
+    <div class="cta">
+      <a class="btn" href="#models">View Models &amp; Prices</a>
+      <a class="btn ghost" id="heroWa" target="_blank" rel="noopener"><span class="wa-ic"></span>WhatsApp Now</a>
+    </div>
+    <div class="stats">
+      <div><b id="stModels">8</b><span>models</span></div>
+      <div><b>EV · PHEV · Petrol</b><span>all powertrains</span></div>
+      <div><b>1 working day</b><span>usual loan approval</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section id="models" class="sec">
+  <div class="wrap">
+    <p class="kick">MODELS &amp; PRICES</p>
+    <h2>Choose your model</h2>
+    <p class="sub">Prices are on-the-road without insurance, Peninsular Malaysia. Tap a variant to update the price and monthly estimate.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+    <p class="fine">*Monthly instalment is an estimate based on 10% down payment over 9 years at 3.0% flat interest. Final figures are subject to bank approval. Prices and promotions may change; WhatsApp us for the latest price list.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec alt">
+  <div class="wrap">
+    <p class="kick">WHY BUY WITH US</p>
+    <h2>Simple, fast and honest</h2>
+    <div class="why">
+      <div><span class="ic">💬</span><h3>Everything on WhatsApp</h3><p>Prices, brochures, video walkarounds and booking, without needing to visit first.</p></div>
+      <div><span class="ic">🏦</span><h3>Best loan rate</h3><p>Your documents go to the most suitable banks for the best rate. Approval usually in 1 working day.</p></div>
+      <div><span class="ic">🚗</span><h3>Test drive at your time</h3><p>Choose the model and a time that suits you. We confirm on WhatsApp.</p></div>
+      <div><span class="ic">🔁</span><h3>Trade-in welcome</h3><p>Send your car details and get a trade-in quote to lower your down payment.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOAN CALCULATOR -->
+<section id="calc" class="sec">
+  <div class="wrap">
+    <p class="kick">LOAN CALCULATOR</p>
+    <h2>Work out your monthly instalment</h2>
+    <div class="calc">
+      <div>
+        <div class="f">
+          <label for="cModel">Car model</label>
+          <select id="cModel"><option value="">Select your car model</option></select>
+        </div>
+        <div class="f">
+          <label for="cAmt">Loan amount <span class="num"><span>RM</span><input id="cAmtN" type="number" min="0" max="250000" step="100" value="100000"></span></label>
+          <input id="cAmt" type="range" min="0" max="250000" step="100" value="100000">
+          <p class="hint">Fills from the car price minus 10% down payment. Adjust to your own down payment.</p>
+        </div>
+        <div class="f">
+          <label for="cRate">Interest rate (per year) <span class="num"><input id="cRateN" type="number" min="0" max="10" step="0.05" value="3"><span>%</span></span></label>
+          <input id="cRate" type="range" min="0" max="10" step="0.05" value="3">
+        </div>
+        <div class="f">
+          <label for="cYrs">Loan tenure <span class="num"><input id="cYrsN" type="number" min="1" max="9" step="1" value="9"><span>yrs</span></span></label>
+          <input id="cYrs" type="range" min="1" max="9" step="1" value="9">
+        </div>
+        <p class="hint">Flat rate: interest is charged on the full loan amount for the whole tenure, standard for car loans in Malaysia.</p>
+      </div>
+      <div class="res">
+        <small>Estimated monthly repayment</small>
+        <div class="big"><span>RM</span><b id="cOut">0</b></div>
+        <div class="row"><span>Car</span><b id="rCar">Not selected</b></div>
+        <div class="row"><span>Car price</span><b id="rPrice">-</b></div>
+        <div class="row"><span>Loan amount</span><b id="rLoan">-</b></div>
+        <div class="row"><span>Total interest</span><b id="rInt">-</b></div>
+        <div class="row tot"><span>Total payable</span><b id="rTot">-</b></div>
+        <button class="btn wa full" id="cWa"><span class="wa-ic"></span>Check my eligibility on WhatsApp</button>
+        <p class="disc">Estimate only, not a financing offer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="sec alt">
+  <div class="wrap">
+    <p class="kick">HOW TO BUY</p>
+    <h2>4 simple steps</h2>
+    <div class="steps">
+      <div><b>1</b><h3>Submit documents</h3><p>IC and 3 months' payslips, or SSM and 3 months' bank statements if you own a business.</p></div>
+      <div><b>2</b><h3>Loan approval</h3><p>We submit to the most suitable banks for the best rate. Usually 1 working day.</p></div>
+      <div><b>3</b><h3>Down payment</h3><p>Pay the amount you are comfortable with. A higher down payment lowers your monthly instalment.</p></div>
+      <div><b>4</b><h3>Collect your car</h3><p>Collect your new OMODA or JAECOO and drive home.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec">
+  <div class="wrap narrow">
+    <p class="kick">FAQ</p>
+    <h2>Common questions</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec cta-sec">
+  <div class="wrap narrow center">
+    <p class="kick">GET IN TOUCH</p>
+    <h2>Ready for a price or a test drive?</h2>
+    <p class="sub">WhatsApp or call, and get the latest price list, promotion and loan estimate for your chosen model.</p>
+    <div class="cta center">
+      <a class="btn wa" id="ctWa" target="_blank" rel="noopener"><span class="wa-ic"></span>WhatsApp <span class="phl"></span></a>
+      <a class="btn ghost" id="ctTel">Call <span class="phl"></span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p><b>OMODA | JAECOO Seremban</b> · Sales Advisor serving Seremban, Senawang, Nilai, Port Dickson, Rembau, Kuala Pilah, Tampin and all of Negeri Sembilan.</p>
+    <p class="small">This is an independent sales advisor page, not the official OMODA | JAECOO Malaysia website. OMODA and JAECOO are trademarks of their owners. Prices are for reference and may change without notice.</p>
+    <p class="small">© <span id="yr"></span> jaecooseremban.com.my</p>
+  </div>
+</footer>
+
+<!-- floating WhatsApp -->
+<a class="float-wa" id="floatWa" target="_blank" rel="noopener" aria-label="WhatsApp"><span class="wa-ic"></span></a>
+
+<!-- enquiry / test drive form -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="box" role="dialog" aria-labelledby="mTitle">
+    <button class="x" aria-label="Close" onclick="Form.close()">✕</button>
+    <h3 id="mTitle">Book a test drive</h3>
+    <p class="hint">Fill in and send. It opens WhatsApp with your details ready.</p>
+    <label for="fName">Full name</label><input id="fName" autocomplete="name">
+    <label for="fCar">Model</label><select id="fCar"></select>
+    <label for="fWhen">Preferred date and time <i>(optional)</i></label><input id="fWhen" placeholder="e.g. Saturday morning">
+    <label for="fMsg">Message <i>(optional)</i></label><textarea id="fMsg" rows="3"></textarea>
+    <label class="consent"><input type="checkbox" id="fOk"> I agree to be contacted about my enquiry.</label>
+    <button class="btn wa full" id="fSend" disabled><span class="wa-ic"></span>Send via WhatsApp</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
